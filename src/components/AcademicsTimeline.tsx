@@ -13,7 +13,7 @@ const academicsData = [
   {
     year: '2022',
     degree: '12th Class (CBSE Science)',
-    institution: 'Kendriya Vidyalaya Dewas, Dewas',
+    institution: 'Kendriya Vidyalaya Dewas',
   },
   {
     year: '2020',
