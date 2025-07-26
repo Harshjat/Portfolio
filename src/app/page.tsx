@@ -181,26 +181,59 @@ export default function Home() {
             </div>
         </section>
         
-        <section id="contact" className="py-20 md:py-32">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Get In Touch</h2>
-            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-              I'm currently available for freelance work and open to new opportunities. Feel free to reach out.
-            </p>
-            <div className="flex justify-center gap-4">
-              {socialLinks.map((social) => (
-                <Button key={social.label} asChild variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-accent/20">
-                  <a href={social.href} aria-label={social.label}>
-                    <social.icon className="h-6 w-6 text-accent" />
-                  </a>
-                </Button>
-              ))}
+        <section id="contact" className="py-20 md:py-40">
+            <div className="container mx-auto px-4">
+                <div className="relative max-w-3xl mx-auto rounded-full border-2 border-accent/20 p-8 shadow-[0_0_80px_hsl(var(--accent)/0.2)]">
+                    <div className="absolute inset-0 rounded-full overflow-hidden">
+                        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0 opacity-10">
+                            <defs>
+                                <path id="galaxy-path" d="M 50,50 m -40,0 a 40,40 0 1,0 80,0 a 40,40 0 1,0 -80,0" />
+                            </defs>
+                            <text fill="hsl(var(--accent))" fontSize="4">
+                                <textPath href="#galaxy-path">
+                                    e^(iπ) + 1 = 0 ... e^(iπ) + 1 = 0 ... e^(iπ) + 1 = 0 ...
+                                </textPath>
+                            </text>
+                        </svg>
+                    </div>
+
+                    <div className="relative text-center z-10">
+                        <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Get In Touch</h2>
+                        <p className="text-muted-foreground mb-12 max-w-lg mx-auto">
+                            I'm currently available for freelance work and open to new opportunities. Feel free to reach out.
+                        </p>
+                    </div>
+
+                    <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: '800px' }}>
+                        <div className="relative w-64 h-64 md:w-96 md:h-96" style={{ transformStyle: 'preserve-3d', animation: 'orbit-container-rotate 40s linear infinite' }}>
+                            {socialLinks.map((social, index) => {
+                                const angle = (index / socialLinks.length) * 360;
+                                return (
+                                    <div
+                                        key={social.label}
+                                        className="absolute top-1/2 left-1/2 -mt-6 -ml-6"
+                                        style={{
+                                            animation: `orbit-icon ${10 + index * 2}s linear infinite`,
+                                            transformOrigin: 'center',
+                                            transform: `rotateY(${angle}deg) translateZ(12rem) md:translateZ(18rem)`,
+                                        }}
+                                    >
+                                        <Button asChild variant="ghost" size="icon" className="h-12 w-12 rounded-full bg-background/50 backdrop-blur-sm hover:bg-accent/20">
+                                            <a href={social.href} aria-label={social.label}>
+                                                <social.icon className="h-6 w-6 text-accent" />
+                                            </a>
+                                        </Button>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
         </section>
       </main>
       
-      <footer className="py-8 bg-background/50 border-t border-white/10">
+      <footer className="py-8 bg-transparent border-t border-white/10 mt-[-1px]">
           <div className="container mx-auto px-4 text-center text-muted-foreground">
               <p>&copy; {new Date().getFullYear()} Jane Doe. All rights reserved.</p>
           </div>

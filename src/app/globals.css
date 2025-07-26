@@ -64,4 +64,21 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  @keyframes orbit-container-rotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+  }
+  
+  @keyframes orbit-icon {
+    from { transform: rotateY(0deg) translateX(12rem) rotateY(0deg); }
+    to { transform: rotateY(360deg) translateX(12rem) rotateY(-360deg); }
+  }
+
+  @media (min-width: 768px) {
+    @keyframes orbit-icon {
+      from { transform: rotateY(0deg) translateX(18rem) rotateY(0deg); }
+      to { transform: rotateY(360deg) translateX(18rem) rotateY(-360deg); }
+    }
+  }
 }
