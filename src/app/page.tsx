@@ -9,6 +9,7 @@ import Header from '@/components/Header';
 import CosmicBackground from '@/components/CosmicBackground';
 import BackgroundCustomizer from '@/components/BackgroundCustomizer';
 import type { PersonalizeBackgroundOutput } from '@/ai/flows/personalize-background';
+import SkillChart from '@/components/SkillChart';
 
 type BackgroundState = Omit<PersonalizeBackgroundOutput, 'explanation'>;
 
@@ -50,6 +51,12 @@ const socialLinks = [
   { icon: Mail, href: '#', label: 'Email' },
 ];
 
+const FractalDivider = () => (
+    <svg width="100%" height="20" viewBox="0 0 1200 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="my-8">
+      <path d="M0 10L50 15L100 5L150 10L200 15L250 5L300 10L350 15L400 5L450 10L500 15L550 5L600 10L650 15L700 5L750 10L800 15L850 5L900 10L950 15L1000 5L1050 10L1100 15L1150 5L1200 10" stroke="hsl(var(--accent))" strokeWidth="1" strokeOpacity="0.5"/>
+    </svg>
+  );
+
 export default function Home() {
   const [backgroundState, setBackgroundState] = useState<BackgroundState>({
     starDensity: 0.5,
@@ -85,18 +92,39 @@ export default function Home() {
         </section>
 
         <section id="about" className="py-20 md:py-32 container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold font-headline">About Me</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Hello! I'm Jane, a passionate developer and designer with a love for creating immersive digital experiences. My work is driven by a curiosity for new technologies and a desire to blend art with functionality. I specialize in front-end development, interactive 3D graphics, and user-centric design.
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                When I'm not coding, you can find me stargazing, exploring generative art, or diving into science fiction. Let's create something out of this world together.
-              </p>
+          <div className="grid md:grid-cols-5 gap-16 items-center">
+            <div className="md:col-span-2 flex justify-center">
+                <div className="relative w-64 h-72 md:w-80 md:h-96">
+                    <div className="absolute inset-0 bg-accent transform -rotate-6 rounded-2xl"></div>
+                    <div 
+                        className="absolute inset-0 w-full h-full bg-card/80 backdrop-blur-sm rounded-2xl shadow-2xl"
+                        style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}
+                    >
+                        <Image 
+                            src="https://placehold.co/600x400" 
+                            alt="A portrait of Jane Doe" 
+                            layout="fill" 
+                            objectFit="cover" 
+                            data-ai-hint="portrait person"
+                        />
+                    </div>
+                </div>
             </div>
-            <div className="relative h-80 w-full">
-               <Image src="https://placehold.co/600x400" alt="A portrait of Jane Doe" layout="fill" objectFit="cover" className="rounded-lg shadow-2xl" data-ai-hint="portrait person" />
+            <div className="md:col-span-3 space-y-4">
+              <h2 className="text-3xl md:text-4xl font-bold font-headline flex items-center gap-4">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="hsl(var(--accent))" strokeWidth="2" strokeLinejoin="round"/></svg>
+                About Me
+              </h2>
+              <FractalDivider />
+              <p className="text-muted-foreground leading-relaxed">
+                Hello! I'm Jane, a passionate developer and designer with a love for creating immersive digital experiences. My work is driven by a curiosity for new technologies and a desire to blend art with functionality. 
+              </p>
+               <p className="text-muted-foreground leading-relaxed">
+                I specialize in front-end development, interactive 3D graphics, and user-centric design. When I'm not coding, you can find me stargazing, exploring generative art, or diving into science fiction. Let's create something out of this world together.
+              </p>
+              <div className="pt-6">
+                <SkillChart />
+              </div>
             </div>
           </div>
         </section>
