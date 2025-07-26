@@ -6,19 +6,19 @@ import { Star } from 'lucide-react';
 
 const academicsData = [
   {
-    year: '2022',
-    degree: 'M.Sc. in Quantum Computing',
-    institution: 'Institute of Advanced Physics',
+    year: '2024',
+    degree: 'Bachelor of Technology in Computer Science Engineering',
+    institution: 'Ujjain Engineering College, Ujjain',
   },
   {
     year: '2020',
-    degree: 'B.Sc. in Computer Science',
-    institution: 'State University of Technology',
+    degree: '12th Class (CBSE Science)',
+    institution: 'Kendriya Vidyalaya Dewas, Dewas',
   },
   {
-    year: '2016',
-    degree: 'High School Diploma, Science & Math',
-    institution: 'Cosmos High School',
+    year: '2018',
+    degree: '10th Class (CBSE)',
+    institution: 'Satpura Academy Dewas',
   },
 ];
 
