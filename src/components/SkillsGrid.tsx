@@ -40,7 +40,19 @@ const categoryColors: { [key: string]: string } = {
 
 const SkillsGrid = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const sceneRef = useRef<THREE.Scene | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const nodesRef = useRef<THREE.Mesh[]>([]);
+  const linesRef = useRef<THREE.Line[]>([]);
+  const hoveredCategoryRef = useRef<string | null>(null);
+
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+
+  useEffect(() => {
+    hoveredCategoryRef.current = hoveredCategory;
+  }, [hoveredCategory]);
+
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -49,13 +61,19 @@ const SkillsGrid = () => {
     let width = currentMount.clientWidth;
     let height = 500;
 
+    // --- One-time setup ---
     const scene = new THREE.Scene();
+    sceneRef.current = scene;
+
     const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
     camera.position.z = 25;
+    cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(window.devicePixelRatio);
+    rendererRef.current = renderer;
+
     currentMount.appendChild(renderer.domElement);
 
     const nodes: THREE.Mesh[] = [];
@@ -88,7 +106,6 @@ const SkillsGrid = () => {
       return sprite;
     };
 
-
     skills.forEach(skill => {
       const color = categoryColors[skill.category] || '#ffffff';
       const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true });
@@ -118,6 +135,8 @@ const SkillsGrid = () => {
       nodes.push(node);
       scene.add(node);
     });
+    nodesRef.current = nodes;
+
 
     const lineMaterial = new THREE.LineBasicMaterial({
         color: 0xffffff,
@@ -136,7 +155,7 @@ const SkillsGrid = () => {
             }
         }
     }
-
+    linesRef.current = lines;
 
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
@@ -151,11 +170,13 @@ const SkillsGrid = () => {
     
     currentMount.addEventListener('mousemove', handleMouseMove);
 
+    let animationFrameId: number;
+
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
 
       raycaster.setFromCamera(mouse, camera);
-      const intersects = raycaster.intersectObjects(nodes);
+      const intersects = raycaster.intersectObjects(nodesRef.current);
 
       if (intersects.length > 0) {
         if (intersected !== intersects[0].object) {
@@ -173,18 +194,20 @@ const SkillsGrid = () => {
       }
       
       const boundingRadius = 15;
-      nodes.forEach(node => {
+      nodesRef.current.forEach(node => {
         const material = (node.material as THREE.MeshBasicMaterial);
         const textSprite = node.children[0] as THREE.Sprite;
         const textMaterial = textSprite.material as THREE.SpriteMaterial;
         
         let targetOpacity = 1.0;
-        if (hoveredCategory && node.userData.category !== hoveredCategory) {
+        if (hoveredCategoryRef.current && node.userData.category !== hoveredCategoryRef.current) {
             targetOpacity = 0.1;
         }
 
         material.opacity += (targetOpacity - material.opacity) * 0.05;
-        textMaterial.opacity = material.opacity;
+        if (textMaterial) {
+          textMaterial.opacity = material.opacity;
+        }
 
 
         // Apply velocity
@@ -206,7 +229,7 @@ const SkillsGrid = () => {
         }
 
         // Repulsion force between nodes
-        nodes.forEach(otherNode => {
+        nodesRef.current.forEach(otherNode => {
             if (node === otherNode) return;
             const distance = node.position.distanceTo(otherNode.position);
             if (distance < 3) { // Repel if too close
@@ -216,22 +239,26 @@ const SkillsGrid = () => {
         });
       });
 
-      lines.forEach(line => {
+      linesRef.current.forEach(line => {
         const material = (line.material as THREE.LineBasicMaterial);
         let targetOpacity = 0.1;
-        if (!hoveredCategory || (hoveredCategory && line.userData.category === hoveredCategory)) {
-             targetOpacity = 0.1;
-        } else {
-            targetOpacity = 0.0;
+        if (hoveredCategoryRef.current && line.userData.category !== hoveredCategoryRef.current) {
+             targetOpacity = 0.0;
         }
         material.opacity += (targetOpacity - material.opacity) * 0.05;
 
-
-        const geometry = line.geometry;
+        const geometry = line.geometry as THREE.BufferGeometry;
         const positions = geometry.attributes.position.array as Float32Array;
         
-        const startNode = nodes.find(n => n.position.x.toFixed(5) === positions[0].toFixed(5) && n.position.y.toFixed(5) === positions[1].toFixed(5) && n.position.z.toFixed(5) === positions[2].toFixed(5));
-        const endNode = nodes.find(n => n.position.x.toFixed(5) === positions[3].toFixed(5) && n.position.y.toFixed(5) === positions[4].toFixed(5) && n.position.z.toFixed(5) === positions[5].toFixed(5));
+        const startNode = nodesRef.current.find(n => n.id === line.userData.startNodeId);
+        const endNode = nodesRef.current.find(n => n.id === line.userData.endNodeId);
+
+        if(!line.userData.startNodeId) {
+             const foundStartNode = nodesRef.current.find(n => n.position.x.toFixed(5) === positions[0].toFixed(5) && n.position.y.toFixed(5) === positions[1].toFixed(5) && n.position.z.toFixed(5) === positions[2].toFixed(5));
+             const foundEndNode = nodesRef.current.find(n => n.position.x.toFixed(5) === positions[3].toFixed(5) && n.position.y.toFixed(5) === positions[4].toFixed(5) && n.position.z.toFixed(5) === positions[5].toFixed(5));
+             if (foundStartNode) line.userData.startNodeId = foundStartNode.id;
+             if (foundEndNode) line.userData.endNodeId = foundEndNode.id;
+        }
 
 
         if(startNode && endNode){
@@ -246,23 +273,24 @@ const SkillsGrid = () => {
     animate();
 
     const handleResize = () => {
-        if (!currentMount) return;
+        if (!currentMount || !rendererRef.current || !cameraRef.current) return;
         width = currentMount.clientWidth;
         height = 500;
-        renderer.setSize(width, height);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
+        rendererRef.current.setSize(width, height);
+        cameraRef.current.aspect = width / height;
+        cameraRef.current.updateProjectionMatrix();
     };
     window.addEventListener('resize', handleResize);
 
     return () => {
       currentMount.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationFrameId);
       if (renderer.domElement.parentNode === currentMount) {
         currentMount.removeChild(renderer.domElement);
       }
     };
-  }, [hoveredCategory]);
+  }, []); // Empty dependency array ensures this runs only once.
 
   const legendItems = useMemo(() => Object.entries(categoryColors), []);
 
