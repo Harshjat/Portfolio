@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef, useEffect, useMemo } from 'react';
@@ -5,31 +6,37 @@ import * as THREE from 'three';
 import { motion } from 'framer-motion';
 
 const skills = [
-  { name: 'React', category: 'Frontend' },
-  { name: 'Next.js', category: 'Frontend' },
-  { name: 'TypeScript', category: 'Languages' },
-  { name: 'Node.js', category: 'Backend' },
-  { name: 'GenAI', category: 'AI/ML' },
-  { name: 'Python', category: 'Languages' },
-  { name: 'WebGL', category: 'Graphics' },
-  { name: 'Three.js', category: 'Graphics' },
-  { name: 'Figma', category: 'Design' },
-  { name: 'UI/UX', category: 'Design' },
-  { name: 'SQL', category: 'Backend' },
-  { name: 'GraphQL', category: 'Backend' },
-  { name: 'Docker', category: 'DevOps' },
-  { name: 'Kubernetes', category: 'DevOps' },
-  { name: 'LLMs', category: 'AI/ML' }
+  { name: 'C', category: 'Programming Languages & Web Development' },
+  { name: 'C++', category: 'Programming Languages & Web Development' },
+  { name: 'Java', category: 'Programming Languages & Web Development' },
+  { name: 'Python', category: 'Programming Languages & Web Development' },
+  { name: 'HTML', category: 'Programming Languages & Web Development' },
+  { name: 'CSS', category: 'Programming Languages & Web Development' },
+  { name: 'JavaScript', category: 'Programming Languages & Web Development' },
+  { name: 'Wireshark', category: 'Networking & Cloud Technologies' },
+  { name: 'Cisco Packet Tracer', category: 'Networking & Cloud Technologies' },
+  { name: 'GNS3', category: 'Networking & Cloud Technologies' },
+  { name: 'AWS (EC2, VPC, S3)', category: 'Networking & Cloud Technologies' },
+  { name: 'Linux', category: 'Network Automation Tools & Platforms' },
+  { name: 'Git', category: 'Network Automation Tools & Platforms' },
+  { name: 'Bash scripting', category: 'Network Automation Tools & Platforms' },
+  { name: 'Visual Studio Code', category: 'Network Automation Tools & Platforms' },
+  { name: 'Operating Systems', category: 'Core Computer Science Subjects' },
+  { name: 'Computer Networks', category: 'Core Computer Science Subjects' },
+  { name: 'Theory of Computation', category: 'Core Computer Science Subjects' },
+  { name: 'Compiler Design', category: 'Core Computer Science Subjects' },
+  { name: 'English Communication', category: 'Soft Skills' },
+  { name: 'Team Collaboration', category: 'Soft Skills' },
+  { name: 'Analytical Problem-Solving', category: 'Soft Skills' },
+  { name: 'Time Management', category: 'Soft Skills' },
 ];
 
 const categoryColors: { [key: string]: string } = {
-  'Frontend': '#61DAFB',
-  'Backend': '#764ABC',
-  'Languages': '#F7DF1E',
-  'AI/ML': '#FF6F61',
-  'Graphics': '#9FE2BF',
-  'Design': '#A367E1',
-  'DevOps': '#4666FF',
+  'Programming Languages & Web Development': '#61DAFB',
+  'Networking & Cloud Technologies': '#4666FF',
+  'Network Automation Tools & Platforms': '#764ABC',
+  'Core Computer Science Subjects': '#F7DF1E',
+  'Soft Skills': '#9FE2BF',
 };
 
 const SkillsGrid = () => {
