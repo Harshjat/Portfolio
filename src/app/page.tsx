@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -79,11 +80,11 @@ export default function Home() {
       <main className="relative z-10">
         <section id="home" className="min-h-screen flex items-center justify-center text-center px-4">
           <div className="flex flex-col items-center gap-6">
-            <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter animate-fade-in-down opacity-0">
-              Jane Doe
+            <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter animate-fade-in-down opacity-0" style={{ textShadow: '0 0 15px hsl(var(--primary)), 0 0 25px hsl(var(--primary))' }}>
+              Harsh Jat
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl animate-fade-in-up opacity-0">
-              Creative Developer & Designer exploring the cosmos of code and creativity.
+              Aspiring Cloud & Network Engineer
             </p>
             <a href="#projects" className="animate-fade-in-up animation-delay-300 opacity-0">
               <Button size="lg" className="group">
@@ -220,7 +221,7 @@ export default function Home() {
 
       <footer className="py-8 bg-transparent border-t border-white/10 mt-[-1px]">
           <div className="container mx-auto px-4 text-center text-muted-foreground">
-              <p>&copy; {new Date().getFullYear()} Jane Doe. All rights reserved.</p>
+              <p>&copy; {new Date().getFullYear()} Harsh Jat. All rights reserved.</p>
           </div>
       </footer>
 
@@ -228,3 +229,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

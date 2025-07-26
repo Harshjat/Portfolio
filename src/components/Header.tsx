@@ -1,3 +1,4 @@
+
 "use client"
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
@@ -32,7 +33,7 @@ export default function Header() {
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <a href="#home" className="flex items-center gap-2 text-2xl font-bold font-headline">
           <Star className="w-6 h-6 text-accent animate-pulse" />
-          <span>CosmosFolio</span>
+          <span>HarshJatFolio</span>
         </a>
         <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
@@ -53,7 +54,7 @@ export default function Header() {
               <div className="flex flex-col gap-6 p-6">
                 <a href="#home" className="flex items-center gap-2 text-2xl font-bold font-headline" onClick={closeSheet}>
                   <Star className="w-6 h-6 text-accent" />
-                  <span>CosmosFolio</span>
+                  <span>HarshJatFolio</span>
                 </a>
                 <nav className="flex flex-col gap-4 mt-8">
                   {navLinks.map((link) => (
@@ -70,3 +71,5 @@ export default function Header() {
     </header>
   );
 }
+
+    

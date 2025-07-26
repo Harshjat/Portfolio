@@ -1,10 +1,11 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'CosmosFolio',
-  description: 'A personal portfolio with a dynamic, animated deep space scene.',
+  title: 'HarshJatFolio',
+  description: 'A personal portfolio for Harsh Jat, an aspiring Cloud & Network Engineer.',
 };
 
 export default function RootLayout({
@@ -26,3 +27,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    
