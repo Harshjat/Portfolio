@@ -6,32 +6,41 @@ import * as THREE from 'three';
 import { motion } from 'framer-motion';
 
 const skills = [
-    { name: 'React', category: 'Frontend' },
-    { name: 'Next.js', category: 'Frontend' },
-    { name: 'TypeScript', category: 'Languages' },
-    { name: 'Python', category: 'Languages' },
-    { name: 'Node.js', category: 'Backend' },
-    { name: 'GraphQL', category: 'Backend' },
-    { name: 'Three.js', category: 'Graphics' },
-    { name: 'WebGL', category: 'Graphics' },
-    { name: 'Framer Motion', category: 'Animation' },
-    { name: 'UI/UX Design', category: 'Design' },
-    { name: 'Figma', category: 'Design' },
-    { name: 'GenAI', category: 'AI' },
-    { name: 'Data Visualization', category: 'AI' },
-    { name: 'Docker', category: 'DevOps' },
-    { name: 'Kubernetes', category: 'DevOps' },
+    { name: 'C', category: 'Coding & Web' },
+    { name: 'C++', category: 'Coding & Web' },
+    { name: 'Java', category: 'Coding & Web' },
+    { name: 'Python', category: 'Coding & Web' },
+    { name: 'HTML', category: 'Coding & Web' },
+    { name: 'CSS', category: 'Coding & Web' },
+    { name: 'JS', category: 'Coding & Web' },
+
+    { name: 'Wireshark', category: 'Networking & Cloud' },
+    { name: 'Packet Tracer', category: 'Networking & Cloud' },
+    { name: 'GNS3', category: 'Networking & Cloud' },
+    { name: 'AWS', category: 'Networking & Cloud' },
+
+    { name: 'Linux', category: 'Automation & Tools' },
+    { name: 'Git', category: 'Automation & Tools' },
+    { name: 'Bash', category: 'Automation & Tools' },
+    { name: 'VS Code', category: 'Automation & Tools' },
+
+    { name: 'OS', category: 'CS Core' },
+    { name: 'Networks', category: 'CS Core' },
+    { name: 'TOC', category: 'CS Core' },
+    { name: 'Compilers', category: 'CS Core' },
+
+    { name: 'Communication', category: 'Soft Skills' },
+    { name: 'Teamwork', category: 'Soft Skills' },
+    { name: 'Problem-Solving', category: 'Soft Skills' },
+    { name: 'Time Mgmt', category: 'Soft Skills' },
 ];
 
 const categoryColors: { [key: string]: string } = {
-  Frontend: '#61DAFB',
-  Languages: '#F7DF1E',
-  Backend: '#68A063',
-  Graphics: '#FFC107',
-  Animation: '#E83E8C',
-  Design: '#6F42C1',
-  AI: '#FD7E14',
-  DevOps: '#20C997',
+  'Coding & Web': '#61DAFB',
+  'Networking & Cloud': '#FF9900',
+  'Automation & Tools': '#20C997',
+  'CS Core': '#F7DF1E',
+  'Soft Skills': '#E83E8C',
 };
 
 const SkillsGrid = () => {
