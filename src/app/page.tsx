@@ -12,6 +12,7 @@ import type { PersonalizeBackgroundOutput } from '@/ai/flows/personalize-backgro
 import SkillChart from '@/components/SkillChart';
 import AcademicsTimeline from '@/components/AcademicsTimeline';
 import SkillsGrid from '@/components/SkillsGrid';
+import GeometricArt from '@/components/GeometricArt';
 
 type BackgroundState = Omit<PersonalizeBackgroundOutput, 'explanation'>;
 
@@ -96,22 +97,7 @@ export default function Home() {
         <section id="about" className="py-20 md:py-32 container mx-auto px-4">
           <div className="grid md:grid-cols-5 gap-16 items-center">
             <div className="md:col-span-2 flex justify-center">
-                <div className="relative w-64 h-72 md:w-80 md:h-96">
-                    <div className="absolute inset-0 bg-accent transform -rotate-6 rounded-2xl"></div>
-                    <div 
-                        className="absolute inset-0 w-full h-full bg-card/80 backdrop-blur-sm rounded-2xl shadow-2xl"
-                        style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}
-                    >
-                        <Image 
-                            src="https://placehold.co/600x400" 
-                            alt="A portrait of Jane Doe" 
-                            width={600}
-                            height={400}
-                            className="w-full h-full object-cover"
-                            data-ai-hint="portrait person"
-                        />
-                    </div>
-                </div>
+                <GeometricArt />
             </div>
             <div className="md:col-span-3 space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold font-headline flex items-center gap-4">
@@ -159,9 +145,8 @@ export default function Home() {
                                         <Image 
                                             src={project.image} 
                                             alt={project.title} 
-                                            layout="fill" 
-                                            objectFit="cover" 
-                                            className="transition-transform duration-500 group-hover:scale-110" 
+                                            fill
+                                            className="transition-transform duration-500 group-hover:scale-110 object-cover" 
                                             data-ai-hint={project.hint}
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
