@@ -44,7 +44,7 @@ const SkillsGrid = () => {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-    camera.position.z = 15;
+    camera.position.z = 25;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
@@ -94,7 +94,11 @@ const SkillsGrid = () => {
       );
       
       (node.userData as any) = {
-        velocity: new THREE.Vector3(),
+        velocity: new THREE.Vector3(
+          (Math.random() - 0.5) * 0.02,
+          (Math.random() - 0.5) * 0.02,
+          (Math.random() - 0.5) * 0.02
+        ),
         originalColor: new THREE.Color(color),
         category: skill.category,
         name: skill.name,
@@ -160,17 +164,44 @@ const SkillsGrid = () => {
           intersected = null;
       }
       
-
+      const boundingRadius = 15;
       nodes.forEach(node => {
-          const toCenter = new THREE.Vector3().sub(node.position).multiplyScalar(0.001);
-          node.userData.velocity.add(toCenter);
-          node.position.add(node.userData.velocity);
-          node.userData.velocity.multiplyScalar(0.98); 
+        // Apply velocity
+        node.position.add(node.userData.velocity);
+        
+        // Brownian motion / random walk
+        node.userData.velocity.add(new THREE.Vector3(
+            (Math.random() - 0.5) * 0.001,
+            (Math.random() - 0.5) * 0.001,
+            (Math.random() - 0.5) * 0.001
+        ));
+        
+        // Dampen velocity
+        node.userData.velocity.multiplyScalar(0.99);
+
+        // Boundary collision
+        if (node.position.length() > boundingRadius) {
+            node.userData.velocity.add(node.position.clone().normalize().multiplyScalar(-0.01));
+        }
+
+        // Repulsion force between nodes
+        nodes.forEach(otherNode => {
+            if (node === otherNode) return;
+            const distance = node.position.distanceTo(otherNode.position);
+            if (distance < 3) { // Repel if too close
+                const repulsionForce = new THREE.Vector3().subVectors(node.position, otherNode.position).normalize().multiplyScalar(0.002);
+                node.userData.velocity.add(repulsionForce);
+            }
+        });
       });
 
       lines.forEach(line => {
-        const startNode = nodes.find(n => n.position === (line.geometry.attributes.position as any).array.slice(0,3));
-        const endNode = nodes.find(n => n.position === (line.geometry.attributes.position as any).array.slice(3,6));
+        const [startNode, endNode] = nodes.filter(n => 
+          (line.geometry.attributes.position as any).array.includes(n.position.x) &&
+          (line.geometry.attributes.position as any).array.includes(n.position.y) &&
+          (line.geometry.attributes.position as any).array.includes(n.position.z)
+        );
+
         if(startNode && endNode){
              line.geometry.setFromPoints([startNode.position, endNode.position]);
              line.geometry.attributes.position.needsUpdate = true;
