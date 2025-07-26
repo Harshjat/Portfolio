@@ -107,10 +107,7 @@ export default function Home() {
               </h2>
               <FractalDivider />
               <p className="text-muted-foreground leading-relaxed">
-                Hello! I'm Jane, a passionate developer and designer with a love for creating immersive digital experiences. My work is driven by a curiosity for new technologies and a desire to blend art with functionality.
-              </p>
-               <p className="text-muted-foreground leading-relaxed">
-                I specialize in front-end development, interactive 3D graphics, and user-centric design. When I'm not coding, you can find me stargazing, exploring generative art, or diving into science fiction. Let's create something out of this world together.
+                Aspiring Cloud & Network Engineer with strong networking fundamentals and hands-on Wireshark, Cisco Packet Tracer, GNS3 experience. Skilled in Python automation and AWS, dedicated to building scalable, secure network solutions.
               </p>
               <div className="pt-6">
                 <SkillChart />
@@ -229,5 +226,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
