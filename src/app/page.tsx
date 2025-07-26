@@ -146,28 +146,39 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" className="py-20 md:py-32 bg-card/20">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-12">Projects</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-              {projects.map((project, index) => (
-                <Card key={index} className="bg-card/50 backdrop-blur-sm border-white/10 overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
-                  <CardHeader>
-                    <div className="relative h-60 w-full mb-4">
-                       <Image src={project.image} alt={project.title} layout="fill" objectFit="cover" className="rounded-t-lg" data-ai-hint={project.hint} />
-                    </div>
-                    <CardTitle>{project.title}</CardTitle>
-                    <CardDescription>{project.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Button asChild variant="secondary">
-                      <a href={project.link}>Explore Project</a>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
+        <section id="projects" className="py-20 md:py-32 bg-card/20" style={{ perspective: '1000px' }}>
+            <div className="container mx-auto px-4">
+                <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Projects</h2>
+                <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-12">
+                    {projects.map((project, index) => (
+                        <div key={index} className="group relative" style={{ transformStyle: 'preserve-3d' }}>
+                            <Card className="bg-card/40 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden shadow-2xl transition-all duration-500 group-hover:shadow-[0_0_30px_5px_hsl(var(--accent)/0.4)]" style={{ transform: 'translateZ(0)' }}>
+                                <div className="absolute inset-0 border-2 border-transparent rounded-xl transition-all duration-500 group-hover:border-accent/50 group-hover:scale-105"></div>
+                                <CardHeader className="p-0">
+                                    <div className="relative h-60 w-full overflow-hidden">
+                                        <Image 
+                                            src={project.image} 
+                                            alt={project.title} 
+                                            layout="fill" 
+                                            objectFit="cover" 
+                                            className="transition-transform duration-500 group-hover:scale-110" 
+                                            data-ai-hint={project.hint}
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="p-6 space-y-4">
+                                    <CardTitle className="text-2xl font-bold">{project.title}</CardTitle>
+                                    <CardDescription>{project.description}</CardDescription>
+                                    <Button asChild variant="secondary" className="mt-4">
+                                        <a href={project.link}>Explore Project</a>
+                                    </Button>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    ))}
+                </div>
             </div>
-          </div>
         </section>
         
         <section id="contact" className="py-20 md:py-32">
