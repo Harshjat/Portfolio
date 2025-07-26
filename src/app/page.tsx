@@ -72,20 +72,20 @@ export default function Home() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative overflow-x-hidden">
       <CosmicBackground {...backgroundState} />
       <Header />
 
       <main className="relative z-10">
         <section id="home" className="min-h-screen flex items-center justify-center text-center px-4">
           <div className="flex flex-col items-center gap-6">
-            <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter animate-fade-in-down">
+            <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter animate-fade-in-down opacity-0">
               Jane Doe
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl animate-fade-in-up">
+            <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl animate-fade-in-up opacity-0">
               Creative Developer & Designer exploring the cosmos of code and creativity.
             </p>
-            <a href="#projects" className="animate-fade-in-up animation-delay-300">
+            <a href="#projects" className="animate-fade-in-up animation-delay-300 opacity-0">
               <Button size="lg" className="group">
                 View My Work
                 <ArrowDown className="w-5 h-5 ml-2 group-hover:translate-y-1 transition-transform" />
@@ -106,7 +106,7 @@ export default function Home() {
               </h2>
               <FractalDivider />
               <p className="text-muted-foreground leading-relaxed">
-                Hello! I'm Jane, a passionate developer and designer with a love for creating immersive digital experiences. My work is driven by a curiosity for new technologies and a desire to blend art with functionality. 
+                Hello! I'm Jane, a passionate developer and designer with a love for creating immersive digital experiences. My work is driven by a curiosity for new technologies and a desire to blend art with functionality.
               </p>
                <p className="text-muted-foreground leading-relaxed">
                 I specialize in front-end development, interactive 3D graphics, and user-centric design. When I'm not coding, you can find me stargazing, exploring generative art, or diving into science fiction. Let's create something out of this world together.
@@ -135,18 +135,18 @@ export default function Home() {
         <section id="projects" className="py-20 md:py-32 bg-card/20" style={{ perspective: '1000px' }}>
             <div className="container mx-auto px-4">
                 <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Projects</h2>
-                <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-12">
+                <div className="grid md:grid-cols-2 gap-12">
                     {projects.map((project, index) => (
                         <div key={index} className="group relative" style={{ transformStyle: 'preserve-3d' }}>
                             <Card className="bg-card/40 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden shadow-2xl transition-all duration-500 group-hover:shadow-[0_0_30px_5px_hsl(var(--accent)/0.4)]" style={{ transform: 'translateZ(0)' }}>
                                 <div className="absolute inset-0 border-2 border-transparent rounded-xl transition-all duration-500 group-hover:border-accent/50 group-hover:scale-105"></div>
                                 <CardHeader className="p-0">
                                     <div className="relative h-60 w-full overflow-hidden">
-                                        <Image 
-                                            src={project.image} 
-                                            alt={project.title} 
+                                        <Image
+                                            src={project.image}
+                                            alt={project.title}
                                             fill
-                                            className="transition-transform duration-500 group-hover:scale-110 object-cover" 
+                                            className="transition-transform duration-500 group-hover:scale-110 object-cover"
                                             data-ai-hint={project.hint}
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
@@ -165,7 +165,7 @@ export default function Home() {
                 </div>
             </div>
         </section>
-        
+
         <section id="contact" className="py-20 md:py-40">
             <div className="container mx-auto px-4">
                 <div className="relative max-w-3xl mx-auto rounded-full border-2 border-accent/20 p-8 shadow-[0_0_80px_hsl(var(--accent)/0.2)]">
@@ -190,7 +190,7 @@ export default function Home() {
                     </div>
 
                     <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: '800px' }}>
-                        <div className="relative w-64 h-64 md:w-96 md:h-96" style={{ transformStyle: 'preserve-3d', animation: 'orbit-container-rotate 40s linear infinite' }}>
+                        <div className="relative w-56 h-56 md:w-80 md:h-80" style={{ transformStyle: 'preserve-3d', animation: 'orbit-container-rotate 40s linear infinite' }}>
                             {socialLinks.map((social, index) => {
                                 const angle = (index / socialLinks.length) * 360;
                                 return (
@@ -200,7 +200,7 @@ export default function Home() {
                                         style={{
                                             animation: `orbit-icon ${10 + index * 2}s linear infinite`,
                                             transformOrigin: 'center',
-                                            transform: `rotateY(${angle}deg) translateZ(12rem) md:translateZ(18rem)`,
+                                            transform: `rotateY(${angle}deg) translateZ(10rem) md:translateZ(14rem)`,
                                         }}
                                     >
                                         <Button asChild variant="ghost" size="icon" className="h-12 w-12 rounded-full bg-background/50 backdrop-blur-sm hover:bg-accent/20">
@@ -217,7 +217,7 @@ export default function Home() {
             </div>
         </section>
       </main>
-      
+
       <footer className="py-8 bg-transparent border-t border-white/10 mt-[-1px]">
           <div className="container mx-auto px-4 text-center text-muted-foreground">
               <p>&copy; {new Date().getFullYear()} Jane Doe. All rights reserved.</p>

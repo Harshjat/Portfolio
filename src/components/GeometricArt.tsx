@@ -28,7 +28,7 @@ const GeometricArt = () => {
         // Rotating Polygon
         const polyGeometry = new THREE.IcosahedronGeometry(1.5, 0);
         const polyMaterial = new THREE.MeshStandardMaterial({ 
-            color: 0x9f7aea, 
+            color: new THREE.Color("hsl(262, 88%, 66%)"), 
             roughness: 0.3, 
             metalness: 0.6,
             flatShading: true,
@@ -65,7 +65,7 @@ const GeometricArt = () => {
         const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
         directionalLight.position.set(5, 5, 5);
         scene.add(directionalLight);
-        const pointLight = new THREE.PointLight(0x9f7aea, 2, 10);
+        const pointLight = new THREE.PointLight(new THREE.Color("hsl(262, 88%, 66%)"), 2, 10);
         pointLight.position.set(0, 0, 2);
         scene.add(pointLight);
 

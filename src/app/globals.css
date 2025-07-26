@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    --background: 227 44% 6%;
-    --foreground: 0 0% 98%;
-    --card: 225 52% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 227 44% 6%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 225 52% 34%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 236 73% 65%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 236 73% 65%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 236 73% 65%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --background: 233 69% 9%;
+    --foreground: 210 40% 98%;
+    --card: 233 48% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 233 69% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 262 88% 66%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 23%;
+    --muted-foreground: 223 27% 63%;
+    --accent: 262 88% 66%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 223 47% 23%;
+    --input: 223 47% 23%;
+    --ring: 217 91% 60%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 262 88% 66%;
+    --chart-3: 198 93% 60%;
+    --chart-4: 308 92% 64%;
+    --chart-5: 168 83% 52%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 227 44% 6%;
-    --foreground: 0 0% 98%;
-    --card: 225 52% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 227 44% 6%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 225 52% 34%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 236 73% 65%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 236 73% 65%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 236 73% 65%;
+    --background: 233 69% 9%;
+    --foreground: 210 40% 98%;
+    --card: 233 48% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 233 69% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 262 88% 66%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 23%;
+    --muted-foreground: 223 27% 63%;
+    --accent: 262 88% 66%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 223 47% 23%;
+    --input: 223 47% 23%;
+    --ring: 217 91% 60%;
   }
 }
 
@@ -63,22 +63,45 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden;
   }
-  
+
   @keyframes orbit-container-rotate {
     from { transform: rotateY(0deg); }
     to { transform: rotateY(360deg); }
   }
-  
+
   @keyframes orbit-icon {
-    from { transform: rotateY(0deg) translateX(12rem) rotateY(0deg); }
-    to { transform: rotateY(360deg) translateX(12rem) rotateY(-360deg); }
+    from { transform: rotateY(0deg) translateX(10rem) rotateY(0deg); }
+    to { transform: rotateY(360deg) translateX(10rem) rotateY(-360deg); }
   }
 
   @media (min-width: 768px) {
     @keyframes orbit-icon {
-      from { transform: rotateY(0deg) translateX(18rem) rotateY(0deg); }
-      to { transform: rotateY(360deg) translateX(18rem) rotateY(-360deg); }
+      from { transform: rotateY(0deg) translateX(14rem) rotateY(0deg); }
+      to { transform: rotateY(360deg) translateX(14rem) rotateY(-360deg); }
     }
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+      animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-down {
+      animation: fade-in-down 0.8s ease-out forwards;
+  }
+
+  .animation-delay-300 {
+      animation-delay: 0.3s;
   }
 }

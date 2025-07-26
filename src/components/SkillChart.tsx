@@ -29,7 +29,7 @@ const SkillChart = () => {
         <PolarGrid stroke="hsl(var(--border))" />
         <PolarAngleAxis dataKey="subject" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
         <PolarRadiusAxis angle={30} domain={[0, 150]} tick={false} axisLine={false} />
-        <Radar name="Proficiency" dataKey="A" stroke="hsl(var(--accent))" fill="hsl(var(--accent))" fillOpacity={0.4} />
+        <Radar name="Proficiency" dataKey="A" stroke="hsl(var(--accent))" fill="hsl(var(--accent))" fillOpacity={0.6} />
       </RadarChart>
     </ResponsiveContainer>
   );
