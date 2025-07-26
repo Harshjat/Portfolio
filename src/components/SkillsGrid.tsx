@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useRef, useEffect, useMemo } from 'react';
+import React, { useRef, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
 
@@ -40,6 +40,7 @@ const categoryColors: { [key: string]: string } = {
 
 const SkillsGrid = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -129,6 +130,7 @@ const SkillsGrid = () => {
             if (nodes[i].userData.category === nodes[j].userData.category) {
                 const geometry = new THREE.BufferGeometry().setFromPoints([nodes[i].position, nodes[j].position]);
                 const line = new THREE.Line(geometry, lineMaterial);
+                line.userData.category = nodes[i].userData.category;
                 lines.push(line);
                 scene.add(line);
             }
@@ -172,6 +174,12 @@ const SkillsGrid = () => {
       
       const boundingRadius = 15;
       nodes.forEach(node => {
+        if (hoveredCategory && node.userData.category !== hoveredCategory) {
+            node.visible = false;
+        } else {
+            node.visible = true;
+        }
+
         // Apply velocity
         node.position.add(node.userData.velocity);
         
@@ -202,11 +210,15 @@ const SkillsGrid = () => {
       });
 
       lines.forEach(line => {
-        const [startNode, endNode] = nodes.filter(n => 
-          (line.geometry.attributes.position as any).array.includes(n.position.x) &&
-          (line.geometry.attributes.position as any).array.includes(n.position.y) &&
-          (line.geometry.attributes.position as any).array.includes(n.position.z)
-        );
+        if (hoveredCategory && line.userData.category !== hoveredCategory) {
+            line.visible = false;
+        } else {
+            line.visible = true;
+        }
+
+        const points = line.geometry.attributes.position.array as number[];
+        const startNode = nodes.find(n => n.position.x === points[0] && n.position.y === points[1] && n.position.z === points[2]);
+        const endNode = nodes.find(n => n.position.x === points[3] && n.position.y === points[4] && n.position.z === points[5]);
 
         if(startNode && endNode){
              line.geometry.setFromPoints([startNode.position, endNode.position]);
@@ -232,9 +244,11 @@ const SkillsGrid = () => {
     return () => {
       currentMount.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      currentMount.removeChild(renderer.domElement);
+      if (renderer.domElement.parentNode === currentMount) {
+        currentMount.removeChild(renderer.domElement);
+      }
     };
-  }, []);
+  }, [hoveredCategory]);
 
   const legendItems = useMemo(() => Object.entries(categoryColors), []);
 
@@ -250,6 +264,8 @@ const SkillsGrid = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 + Math.random() * 0.5 }}
+                    onMouseEnter={() => setHoveredCategory(category)}
+                    onMouseLeave={() => setHoveredCategory(null)}
                 >
                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}/>
                     <span>{category}</span>
