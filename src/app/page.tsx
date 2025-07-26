@@ -10,6 +10,7 @@ import CosmicBackground from '@/components/CosmicBackground';
 import BackgroundCustomizer from '@/components/BackgroundCustomizer';
 import type { PersonalizeBackgroundOutput } from '@/ai/flows/personalize-background';
 import SkillChart from '@/components/SkillChart';
+import AcademicsTimeline from '@/components/AcademicsTimeline';
 
 type BackgroundState = Omit<PersonalizeBackgroundOutput, 'explanation'>;
 
@@ -103,8 +104,9 @@ export default function Home() {
                         <Image 
                             src="https://placehold.co/600x400" 
                             alt="A portrait of Jane Doe" 
-                            layout="fill" 
-                            objectFit="cover" 
+                            width={600}
+                            height={400}
+                            className="w-full h-full object-cover"
                             data-ai-hint="portrait person"
                         />
                     </div>
@@ -126,6 +128,13 @@ export default function Home() {
                 <SkillChart />
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="academics" className="py-20 md:py-32">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Academics</h2>
+            <AcademicsTimeline />
           </div>
         </section>
 
