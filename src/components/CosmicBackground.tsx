@@ -142,7 +142,7 @@ const CosmicBackground: React.FC<CosmicBackgroundProps> = ({
           cosmicParticles.rotation.y += 0.0005;
       }
 
-      if (Math.random() < 0.005 * meteorFrequency) {
+      if (Math.random() < 0.01 * meteorFrequency) {
           createMeteor();
       }
       
