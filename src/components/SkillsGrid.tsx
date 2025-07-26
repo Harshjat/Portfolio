@@ -81,7 +81,7 @@ const SkillsGrid = () => {
       context.fillText(text, canvas.width / 2, canvas.height / 2);
 
       const texture = new THREE.CanvasTexture(canvas);
-      const spriteMaterial = new THREE.SpriteMaterial({ map: texture });
+      const spriteMaterial = new THREE.SpriteMaterial({ map: texture, transparent: true });
       const sprite = new THREE.Sprite(spriteMaterial);
       sprite.scale.set(canvas.width/20, canvas.height/20, 1);
       
@@ -91,7 +91,7 @@ const SkillsGrid = () => {
 
     skills.forEach(skill => {
       const color = categoryColors[skill.category] || '#ffffff';
-      const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color) });
+      const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true });
       const node = new THREE.Mesh(sphereGeometry, material);
       
       node.position.set(
@@ -129,7 +129,7 @@ const SkillsGrid = () => {
         for (let j = i + 1; j < nodes.length; j++) {
             if (nodes[i].userData.category === nodes[j].userData.category) {
                 const geometry = new THREE.BufferGeometry().setFromPoints([nodes[i].position, nodes[j].position]);
-                const line = new THREE.Line(geometry, lineMaterial);
+                const line = new THREE.Line(geometry, lineMaterial.clone());
                 line.userData.category = nodes[i].userData.category;
                 lines.push(line);
                 scene.add(line);
@@ -174,11 +174,18 @@ const SkillsGrid = () => {
       
       const boundingRadius = 15;
       nodes.forEach(node => {
+        const material = (node.material as THREE.MeshBasicMaterial);
+        const textSprite = node.children[0] as THREE.Sprite;
+        const textMaterial = textSprite.material as THREE.SpriteMaterial;
+        
+        let targetOpacity = 1.0;
         if (hoveredCategory && node.userData.category !== hoveredCategory) {
-            node.visible = false;
-        } else {
-            node.visible = true;
+            targetOpacity = 0.1;
         }
+
+        material.opacity += (targetOpacity - material.opacity) * 0.05;
+        textMaterial.opacity = material.opacity;
+
 
         // Apply velocity
         node.position.add(node.userData.velocity);
@@ -210,19 +217,26 @@ const SkillsGrid = () => {
       });
 
       lines.forEach(line => {
-        if (hoveredCategory && line.userData.category !== hoveredCategory) {
-            line.visible = false;
+        const material = (line.material as THREE.LineBasicMaterial);
+        let targetOpacity = 0.1;
+        if (!hoveredCategory || (hoveredCategory && line.userData.category === hoveredCategory)) {
+             targetOpacity = 0.1;
         } else {
-            line.visible = true;
+            targetOpacity = 0.0;
         }
+        material.opacity += (targetOpacity - material.opacity) * 0.05;
 
-        const points = line.geometry.attributes.position.array as number[];
-        const startNode = nodes.find(n => n.position.x === points[0] && n.position.y === points[1] && n.position.z === points[2]);
-        const endNode = nodes.find(n => n.position.x === points[3] && n.position.y === points[4] && n.position.z === points[5]);
+
+        const geometry = line.geometry;
+        const positions = geometry.attributes.position.array as Float32Array;
+        
+        const startNode = nodes.find(n => n.position.x.toFixed(5) === positions[0].toFixed(5) && n.position.y.toFixed(5) === positions[1].toFixed(5) && n.position.z.toFixed(5) === positions[2].toFixed(5));
+        const endNode = nodes.find(n => n.position.x.toFixed(5) === positions[3].toFixed(5) && n.position.y.toFixed(5) === positions[4].toFixed(5) && n.position.z.toFixed(5) === positions[5].toFixed(5));
+
 
         if(startNode && endNode){
-             line.geometry.setFromPoints([startNode.position, endNode.position]);
-             line.geometry.attributes.position.needsUpdate = true;
+             geometry.setFromPoints([startNode.position, endNode.position]);
+             geometry.attributes.position.needsUpdate = true;
         }
       });
       
@@ -260,7 +274,7 @@ const SkillsGrid = () => {
             {legendItems.map(([category, color]) => (
                  <motion.div
                     key={category}
-                    className="flex items-center gap-2 text-sm"
+                    className="flex items-center gap-2 text-sm cursor-pointer"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 + Math.random() * 0.5 }}
