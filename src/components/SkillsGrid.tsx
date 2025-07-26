@@ -1,0 +1,226 @@
+"use client";
+
+import React, { useRef, useEffect, useMemo } from 'react';
+import * as THREE from 'three';
+import { motion } from 'framer-motion';
+
+const skills = [
+  { name: 'React', category: 'Frontend' },
+  { name: 'Next.js', category: 'Frontend' },
+  { name: 'TypeScript', category: 'Languages' },
+  { name: 'Node.js', category: 'Backend' },
+  { name: 'GenAI', category: 'AI/ML' },
+  { name: 'Python', category: 'Languages' },
+  { name: 'WebGL', category: 'Graphics' },
+  { name: 'Three.js', category: 'Graphics' },
+  { name: 'Figma', category: 'Design' },
+  { name: 'UI/UX', category: 'Design' },
+  { name: 'SQL', category: 'Backend' },
+  { name: 'GraphQL', category: 'Backend' },
+  { name: 'Docker', category: 'DevOps' },
+  { name: 'Kubernetes', category: 'DevOps' },
+  { name: 'LLMs', category: 'AI/ML' }
+];
+
+const categoryColors: { [key: string]: string } = {
+  'Frontend': '#61DAFB',
+  'Backend': '#764ABC',
+  'Languages': '#F7DF1E',
+  'AI/ML': '#FF6F61',
+  'Graphics': '#9FE2BF',
+  'Design': '#A367E1',
+  'DevOps': '#4666FF',
+};
+
+const SkillsGrid = () => {
+  const mountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mountRef.current) return;
+    const currentMount = mountRef.current;
+
+    let width = currentMount.clientWidth;
+    let height = 500;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+    camera.position.z = 15;
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    currentMount.appendChild(renderer.domElement);
+
+    const nodes: THREE.Mesh[] = [];
+    const lines: THREE.Line[] = [];
+    const sphereGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+
+    const createTextSprite = (text: string) => {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (!context) return new THREE.Sprite();
+
+      const fontSize = 24;
+      context.font = `${fontSize}px Arial`;
+      const textWidth = context.measureText(text).width;
+      
+      canvas.width = textWidth + 10;
+      canvas.height = fontSize + 10;
+      
+      context.font = `${fontSize}px Arial`;
+      context.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillText(text, canvas.width / 2, canvas.height / 2);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      const spriteMaterial = new THREE.SpriteMaterial({ map: texture });
+      const sprite = new THREE.Sprite(spriteMaterial);
+      sprite.scale.set(canvas.width/20, canvas.height/20, 1);
+      
+      return sprite;
+    };
+
+
+    skills.forEach(skill => {
+      const color = categoryColors[skill.category] || '#ffffff';
+      const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color) });
+      const node = new THREE.Mesh(sphereGeometry, material);
+      
+      node.position.set(
+        (Math.random() - 0.5) * 20,
+        (Math.random() - 0.5) * 20,
+        (Math.random() - 0.5) * 20
+      );
+      
+      (node.userData as any) = {
+        velocity: new THREE.Vector3(),
+        originalColor: new THREE.Color(color),
+        category: skill.category,
+        name: skill.name,
+      };
+
+      const textSprite = createTextSprite(skill.name);
+      textSprite.position.y = 0.5;
+      node.add(textSprite);
+
+      nodes.push(node);
+      scene.add(node);
+    });
+
+    const lineMaterial = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.1,
+    });
+    
+    for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+            if (nodes[i].userData.category === nodes[j].userData.category) {
+                const geometry = new THREE.BufferGeometry().setFromPoints([nodes[i].position, nodes[j].position]);
+                const line = new THREE.Line(geometry, lineMaterial);
+                lines.push(line);
+                scene.add(line);
+            }
+        }
+    }
+
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    let intersected: THREE.Object3D | null = null;
+
+    const handleMouseMove = (event: MouseEvent) => {
+        if (!currentMount) return;
+        const rect = currentMount.getBoundingClientRect();
+        mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+    
+    currentMount.addEventListener('mousemove', handleMouseMove);
+
+    const animate = () => {
+      requestAnimationFrame(animate);
+
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObjects(nodes);
+
+      if (intersects.length > 0) {
+        if (intersected !== intersects[0].object) {
+            if (intersected) {
+                (intersected as THREE.Mesh).material.color.set((intersected.userData as any).originalColor);
+            }
+            intersected = intersects[0].object;
+            (intersected as THREE.Mesh).material.color.set(0xffffff);
+        }
+      } else {
+          if (intersected) {
+              (intersected as THREE.Mesh).material.color.set((intersected.userData as any).originalColor);
+          }
+          intersected = null;
+      }
+      
+
+      nodes.forEach(node => {
+          const toCenter = new THREE.Vector3().sub(node.position).multiplyScalar(0.001);
+          node.userData.velocity.add(toCenter);
+          node.position.add(node.userData.velocity);
+          node.userData.velocity.multiplyScalar(0.98); 
+      });
+
+      lines.forEach(line => {
+        const startNode = nodes.find(n => n.position === (line.geometry.attributes.position as any).array.slice(0,3));
+        const endNode = nodes.find(n => n.position === (line.geometry.attributes.position as any).array.slice(3,6));
+        if(startNode && endNode){
+             line.geometry.setFromPoints([startNode.position, endNode.position]);
+             line.geometry.attributes.position.needsUpdate = true;
+        }
+      });
+      
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    const handleResize = () => {
+        if (!currentMount) return;
+        width = currentMount.clientWidth;
+        height = 500;
+        renderer.setSize(width, height);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+    };
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      currentMount.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', handleResize);
+      currentMount.removeChild(renderer.domElement);
+    };
+  }, []);
+
+  const legendItems = useMemo(() => Object.entries(categoryColors), []);
+
+
+  return (
+    <div className="w-full">
+        <div ref={mountRef} className="w-full h-[500px] cursor-pointer" />
+        <div className="flex flex-wrap justify-center gap-4 mt-8">
+            {legendItems.map(([category, color]) => (
+                 <motion.div
+                    key={category}
+                    className="flex items-center gap-2 text-sm"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 + Math.random() * 0.5 }}
+                >
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}/>
+                    <span>{category}</span>
+                </motion.div>
+            ))}
+        </div>
+    </div>
+  );
+};
+
+export default SkillsGrid;

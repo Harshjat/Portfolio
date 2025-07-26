@@ -11,6 +11,7 @@ import BackgroundCustomizer from '@/components/BackgroundCustomizer';
 import type { PersonalizeBackgroundOutput } from '@/ai/flows/personalize-background';
 import SkillChart from '@/components/SkillChart';
 import AcademicsTimeline from '@/components/AcademicsTimeline';
+import SkillsGrid from '@/components/SkillsGrid';
 
 type BackgroundState = Omit<PersonalizeBackgroundOutput, 'explanation'>;
 
@@ -128,6 +129,13 @@ export default function Home() {
                 <SkillChart />
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="skills" className="py-20 md:py-32 bg-background/50">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Core Competencies</h2>
+            <SkillsGrid />
           </div>
         </section>
 
