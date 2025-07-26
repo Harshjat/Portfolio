@@ -10,8 +10,6 @@ const skills = [
     { name: 'C++', category: 'Coding & Web' },
     { name: 'Java', category: 'Coding & Web' },
     { name: 'Python', category: 'Coding & Web' },
-    { name: 'HTML', category: 'Coding & Web' },
-    { name: 'CSS', category: 'Coding & Web' },
     { name: 'JS', category: 'Coding & Web' },
 
     { name: 'Wireshark', category: 'Networking & Cloud' },
@@ -21,7 +19,6 @@ const skills = [
 
     { name: 'Linux', category: 'Automation & Tools' },
     { name: 'Git', category: 'Automation & Tools' },
-    { name: 'Bash', category: 'Automation & Tools' },
     { name: 'VS Code', category: 'Automation & Tools' },
 
     { name: 'OS', category: 'CS Core' },
@@ -31,8 +28,6 @@ const skills = [
 
     { name: 'Communication', category: 'Soft Skills' },
     { name: 'Teamwork', category: 'Soft Skills' },
-    { name: 'Problem-Solving', category: 'Soft Skills' },
-    { name: 'Time Mgmt', category: 'Soft Skills' },
 ];
 
 const categoryColors: { [key: string]: string } = {
