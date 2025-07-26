@@ -6,17 +6,17 @@ import { Star } from 'lucide-react';
 
 const academicsData = [
   {
-    year: '2024',
+    year: '2027',
     degree: 'Bachelor of Technology in Computer Science Engineering',
     institution: 'Ujjain Engineering College, Ujjain',
   },
   {
-    year: '2020',
+    year: '2022',
     degree: '12th Class (CBSE Science)',
     institution: 'Kendriya Vidyalaya Dewas, Dewas',
   },
   {
-    year: '2018',
+    year: '2020',
     degree: '10th Class (CBSE)',
     institution: 'Satpura Academy Dewas',
   },
