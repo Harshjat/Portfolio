@@ -6,28 +6,35 @@ import * as THREE from 'three';
 import { motion } from 'framer-motion';
 
 const skills = [
-    { name: 'C', category: 'Coding & Web' },
-    { name: 'C++', category: 'Coding & Web' },
-    { name: 'Java', category: 'Coding & Web' },
-    { name: 'Python', category: 'Coding & Web' },
-    { name: 'JS', category: 'Coding & Web' },
+    { name: 'C', category: 'Coding & Web', alwaysVisible: true },
+    { name: 'C++', category: 'Coding & Web', alwaysVisible: true },
+    { name: 'Java', category: 'Coding & Web', alwaysVisible: true },
+    { name: 'Python', category: 'Coding & Web', alwaysVisible: true },
+    { name: 'JS', category: 'Coding & Web', alwaysVisible: true },
+    { name: 'HTML', category: 'Coding & Web', alwaysVisible: false },
+    { name: 'CSS', category: 'Coding & Web', alwaysVisible: false },
+    { name: 'R', category: 'Coding & Web', alwaysVisible: false },
 
-    { name: 'Wireshark', category: 'Networking & Cloud' },
-    { name: 'Packet Tracer', category: 'Networking & Cloud' },
-    { name: 'GNS3', category: 'Networking & Cloud' },
-    { name: 'AWS', category: 'Networking & Cloud' },
+    { name: 'Wireshark', category: 'Networking & Cloud', alwaysVisible: true },
+    { name: 'Packet Tracer', category: 'Networking & Cloud', alwaysVisible: true },
+    { name: 'GNS3', category: 'Networking & Cloud', alwaysVisible: true },
+    { name: 'AWS', category: 'Networking & Cloud', alwaysVisible: true },
 
-    { name: 'Linux', category: 'Automation & Tools' },
-    { name: 'Git', category: 'Automation & Tools' },
-    { name: 'VS Code', category: 'Automation & Tools' },
+    { name: 'Linux', category: 'Automation & Tools', alwaysVisible: true },
+    { name: 'Git', category: 'Automation & Tools', alwaysVisible: true },
+    { name: 'VS Code', category: 'Automation & Tools', alwaysVisible: true },
+    { name: 'Database', category: 'Automation & Tools', alwaysVisible: false },
+    { name: 'AI Tools', category: 'Automation & Tools', alwaysVisible: false },
 
-    { name: 'OS', category: 'CS Core' },
-    { name: 'Networks', category: 'CS Core' },
-    { name: 'TOC', category: 'CS Core' },
-    { name: 'Compilers', category: 'CS Core' },
+    { name: 'OS', category: 'CS Core', alwaysVisible: true },
+    { name: 'Networks', category: 'CS Core', alwaysVisible: true },
+    { name: 'TOC', category: 'CS Core', alwaysVisible: true },
+    { name: 'Compilers', category: 'CS Core', alwaysVisible: true },
 
-    { name: 'Communication', category: 'Soft Skills' },
-    { name: 'Teamwork', category: 'Soft Skills' },
+    { name: 'Communication', category: 'Soft Skills', alwaysVisible: true },
+    { name: 'Teamwork', category: 'Soft Skills', alwaysVisible: true },
+    { name: 'Problem-Solving', category: 'Soft Skills', alwaysVisible: false },
+    { name: 'Time Mgmt', category: 'Soft Skills', alwaysVisible: false },
 ];
 
 const categoryColors: { [key: string]: string } = {
@@ -46,6 +53,7 @@ const SkillsGrid = () => {
   const nodesRef = useRef<THREE.Mesh[]>([]);
   const linesRef = useRef<THREE.Line[]>([]);
   const hoveredCategoryRef = useRef<string | null>(null);
+  const animationFrameIdRef = useRef<number>();
 
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
@@ -108,7 +116,7 @@ const SkillsGrid = () => {
 
     skills.forEach(skill => {
       const color = categoryColors[skill.category] || '#ffffff';
-      const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true });
+      const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true, opacity: skill.alwaysVisible ? 1 : 0 });
       const node = new THREE.Mesh(sphereGeometry, material);
       
       node.position.set(
@@ -126,10 +134,12 @@ const SkillsGrid = () => {
         originalColor: new THREE.Color(color),
         category: skill.category,
         name: skill.name,
+        alwaysVisible: skill.alwaysVisible,
       };
 
       const textSprite = createTextSprite(skill.name);
       textSprite.position.y = 0.5;
+      (textSprite.material as THREE.SpriteMaterial).opacity = skill.alwaysVisible ? 1 : 0;
       node.add(textSprite);
 
       nodes.push(node);
@@ -150,6 +160,8 @@ const SkillsGrid = () => {
                 const geometry = new THREE.BufferGeometry().setFromPoints([nodes[i].position, nodes[j].position]);
                 const line = new THREE.Line(geometry, lineMaterial.clone());
                 line.userData.category = nodes[i].userData.category;
+                line.userData.nodeA = nodes[i];
+                line.userData.nodeB = nodes[j];
                 lines.push(line);
                 scene.add(line);
             }
@@ -170,10 +182,8 @@ const SkillsGrid = () => {
     
     currentMount.addEventListener('mousemove', handleMouseMove);
 
-    let animationFrameId: number;
-
     const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
+      animationFrameIdRef.current = requestAnimationFrame(animate);
 
       raycaster.setFromCamera(mouse, camera);
       const intersects = raycaster.intersectObjects(nodesRef.current);
@@ -199,9 +209,14 @@ const SkillsGrid = () => {
         const textSprite = node.children[0] as THREE.Sprite;
         const textMaterial = textSprite.material as THREE.SpriteMaterial;
         
-        let targetOpacity = 1.0;
-        if (hoveredCategoryRef.current && node.userData.category !== hoveredCategoryRef.current) {
-            targetOpacity = 0.1;
+        let targetOpacity = 0.1;
+        if (node.userData.alwaysVisible) {
+            targetOpacity = 1.0;
+            if(hoveredCategoryRef.current && node.userData.category !== hoveredCategoryRef.current) {
+                targetOpacity = 0.1;
+            }
+        } else {
+             targetOpacity = (hoveredCategoryRef.current === node.userData.category) ? 1.0 : 0.0;
         }
 
         material.opacity += (targetOpacity - material.opacity) * 0.05;
@@ -241,30 +256,25 @@ const SkillsGrid = () => {
 
       linesRef.current.forEach(line => {
         const material = (line.material as THREE.LineBasicMaterial);
-        let targetOpacity = 0.1;
-        if (hoveredCategoryRef.current && line.userData.category !== hoveredCategoryRef.current) {
-             targetOpacity = 0.0;
-        }
-        material.opacity += (targetOpacity - material.opacity) * 0.05;
-
-        const geometry = line.geometry as THREE.BufferGeometry;
-        const positions = geometry.attributes.position.array as Float32Array;
         
-        const startNode = nodesRef.current.find(n => n.id === line.userData.startNodeId);
-        const endNode = nodesRef.current.find(n => n.id === line.userData.endNodeId);
+        const nodeA = line.userData.nodeA;
+        const nodeB = line.userData.nodeB;
+        const bothVisible = (nodeA.material.opacity > 0.1 && nodeB.material.opacity > 0.1);
 
-        if(!line.userData.startNodeId) {
-             const foundStartNode = nodesRef.current.find(n => n.position.x.toFixed(5) === positions[0].toFixed(5) && n.position.y.toFixed(5) === positions[1].toFixed(5) && n.position.z.toFixed(5) === positions[2].toFixed(5));
-             const foundEndNode = nodesRef.current.find(n => n.position.x.toFixed(5) === positions[3].toFixed(5) && n.position.y.toFixed(5) === positions[4].toFixed(5) && n.position.z.toFixed(5) === positions[5].toFixed(5));
-             if (foundStartNode) line.userData.startNodeId = foundStartNode.id;
-             if (foundEndNode) line.userData.endNodeId = foundEndNode.id;
+        let targetOpacity = 0.1;
+        if (hoveredCategoryRef.current) {
+            if (line.userData.category === hoveredCategoryRef.current && bothVisible) {
+                targetOpacity = 0.1;
+            } else {
+                targetOpacity = 0.0;
+            }
         }
-
-
-        if(startNode && endNode){
-             geometry.setFromPoints([startNode.position, endNode.position]);
-             geometry.attributes.position.needsUpdate = true;
-        }
+        
+        material.opacity += (targetOpacity - material.opacity) * 0.05;
+        
+        const geometry = line.geometry as THREE.BufferGeometry;
+        geometry.setFromPoints([nodeA.position, nodeB.position]);
+        geometry.attributes.position.needsUpdate = true;
       });
       
       renderer.render(scene, camera);
@@ -285,7 +295,9 @@ const SkillsGrid = () => {
     return () => {
       currentMount.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameIdRef.current) {
+        cancelAnimationFrame(animationFrameIdRef.current);
+      }
       if (renderer.domElement.parentNode === currentMount) {
         currentMount.removeChild(renderer.domElement);
       }
