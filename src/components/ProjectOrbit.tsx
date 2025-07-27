@@ -157,7 +157,9 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         }
 
         return () => {
-            cancelAnimationFrame(animationFrameId);
+            if(animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
             window.removeEventListener('resize', calculateRadius);
         };
     }, []);
