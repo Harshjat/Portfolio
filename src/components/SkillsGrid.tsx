@@ -67,7 +67,7 @@ const SkillsGrid = () => {
     const currentMount = mountRef.current;
 
     let width = currentMount.clientWidth;
-    let height = 500;
+    let height = currentMount.clientHeight || 500;
 
     // --- One-time setup ---
     const scene = new THREE.Scene();
@@ -285,7 +285,7 @@ const SkillsGrid = () => {
     const handleResize = () => {
         if (!currentMount || !rendererRef.current || !cameraRef.current) return;
         width = currentMount.clientWidth;
-        height = 500;
+        height = currentMount.clientHeight || 500;
         rendererRef.current.setSize(width, height);
         cameraRef.current.aspect = width / height;
         cameraRef.current.updateProjectionMatrix();
@@ -298,8 +298,8 @@ const SkillsGrid = () => {
       if (animationFrameIdRef.current) {
         cancelAnimationFrame(animationFrameIdRef.current);
       }
-      if (renderer.domElement.parentNode === currentMount) {
-        currentMount.removeChild(renderer.domElement);
+      if (rendererRef.current?.domElement.parentNode === currentMount) {
+        currentMount.removeChild(rendererRef.current.domElement);
       }
     };
   }, []); // Empty dependency array ensures this runs only once.
@@ -308,24 +308,27 @@ const SkillsGrid = () => {
 
 
   return (
-    <div className="w-full">
-        <div ref={mountRef} className="w-full h-[500px] cursor-pointer" />
-        <div className="flex flex-wrap justify-center gap-4 mt-8">
+    <div className="w-full grid md:grid-cols-3 gap-8 items-center">
+      <div className="md:col-span-1">
+        <div className="flex flex-col gap-4">
             {legendItems.map(([category, color]) => (
-                 <motion.div
+                <motion.div
                     key={category}
-                    className="flex items-center gap-2 text-sm cursor-pointer"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-3 text-sm cursor-pointer p-3 rounded-lg transition-all duration-300 hover:bg-card/50 hover:shadow-lg"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.5 + Math.random() * 0.5 }}
                     onMouseEnter={() => setHoveredCategory(category)}
                     onMouseLeave={() => setHoveredCategory(null)}
+                    whileHover={{ scale: 1.05, x: 5 }}
                 >
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}/>
-                    <span>{category}</span>
+                    <div className="w-4 h-4 rounded-full transition-all duration-300" style={{ backgroundColor: color, boxShadow: `0 0 10px ${color}` }}/>
+                    <span className="font-semibold">{category}</span>
                 </motion.div>
             ))}
         </div>
+      </div>
+      <div ref={mountRef} className="w-full h-[500px] cursor-pointer md:col-span-2" />
     </div>
   );
 };
