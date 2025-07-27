@@ -29,7 +29,7 @@ export default function Header() {
   const closeSheet = () => setOpen(false);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-sm shadow-lg' : 'bg-transparent'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background shadow-lg' : 'bg-transparent'}`}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <a href="#home" className="flex items-center gap-2 text-2xl font-bold font-headline">
           <Star className="w-6 h-6 text-accent animate-pulse" />

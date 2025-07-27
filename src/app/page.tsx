@@ -82,7 +82,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="relative overflow-x-hidden bg-background">
       <CosmicBackground {...backgroundState} />
       <Header />
 
@@ -125,7 +125,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="py-20 md:py-32 bg-background/50">
+        <section id="skills" className="py-20 md:py-32">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Core Competencies</h2>
             <SkillsGrid />
@@ -139,7 +139,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" className="py-20 md:py-32 bg-card/20 overflow-hidden">
+        <section id="projects" className="py-20 md:py-32 overflow-hidden">
             <div className="container mx-auto px-4">
                 <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-24">Projects</h2>
                 <ProjectOrbit projects={projects} />
