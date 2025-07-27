@@ -14,6 +14,7 @@ import SkillChart from '@/components/SkillChart';
 import AcademicsTimeline from '@/components/AcademicsTimeline';
 import SkillsGrid from '@/components/SkillsGrid';
 import GeometricArt from '@/components/GeometricArt';
+import ProjectOrbit from '@/components/ProjectOrbit';
 
 type BackgroundState = Omit<PersonalizeBackgroundOutput, 'explanation'>;
 
@@ -21,30 +22,38 @@ const projects = [
   {
     title: 'Stellar Navigation System',
     description: 'A conceptual UI for interstellar travel, featuring real-time celestial body tracking.',
-    image: 'https://placehold.co/600x400',
-    hint: 'space technology',
-    link: '#',
+    links: {
+      linkedin: '#',
+      github: '#',
+      demo: '#',
+    },
   },
   {
     title: 'Project Nebula',
     description: 'Generative art project creating unique nebula formations using particle simulations.',
-    image: 'https://placehold.co/600x400',
-    hint: 'generative art',
-    link: '#',
+    links: {
+      linkedin: '#',
+      github: '#',
+      demo: '#',
+    },
   },
   {
     title: 'Quantum Entanglement Visualizer',
     description: 'An interactive WebGL experiment to visualize the principles of quantum entanglement.',
-    image: 'https://placehold.co/600x400',
-    hint: 'quantum physics',
-    link: '#',
+    links: {
+      linkedin: '#',
+      github: '#',
+      demo: '#',
+    },
   },
   {
     title: 'Exo-Planet Discovery Portal',
     description: 'A data-driven platform for browsing and visualizing newly discovered exoplanets.',
-    image: 'https://placehold.co/600x400',
-    hint: 'data visualization',
-    link: '#',
+    links: {
+      linkedin: '#',
+      github: '#',
+      demo: '#',
+    },
   },
 ];
 
@@ -130,37 +139,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" className="py-20 md:py-32 bg-card/20" style={{ perspective: '1000px' }}>
+        <section id="projects" className="py-20 md:py-32 bg-card/20 overflow-hidden">
             <div className="container mx-auto px-4">
                 <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Projects</h2>
-                <div className="grid md:grid-cols-2 gap-12">
-                    {projects.map((project, index) => (
-                        <div key={index} className="group relative" style={{ transformStyle: 'preserve-3d' }}>
-                            <Card className="bg-card/40 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden shadow-2xl transition-all duration-500 group-hover:shadow-[0_0_30px_5px_hsl(var(--accent)/0.4)]" style={{ transform: 'translateZ(0)' }}>
-                                <div className="absolute inset-0 border-2 border-transparent rounded-xl transition-all duration-500 group-hover:border-accent/50 group-hover:scale-105"></div>
-                                <CardHeader className="p-0">
-                                    <div className="relative h-60 w-full overflow-hidden">
-                                        <Image
-                                            src={project.image}
-                                            alt={project.title}
-                                            fill
-                                            className="transition-transform duration-500 group-hover:scale-110 object-cover"
-                                            data-ai-hint={project.hint}
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="p-6 space-y-4">
-                                    <CardTitle className="text-2xl font-bold">{project.title}</CardTitle>
-                                    <CardDescription>{project.description}</CardDescription>
-                                    <Button asChild variant="secondary" className="mt-4">
-                                        <a href={project.link}>Explore Project</a>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        </div>
-                    ))}
-                </div>
+                <ProjectOrbit projects={projects} />
             </div>
         </section>
 
