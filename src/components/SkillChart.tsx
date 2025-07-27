@@ -4,12 +4,12 @@ import React, { useEffect, useState } from 'react';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
 
 const skillsData = [
-  { subject: 'React', A: 110, fullMark: 150 },
-  { subject: '3D Graphics', A: 95, fullMark: 150 },
-  { subject: 'UX/UI Design', A: 85, fullMark: 150 },
-  { subject: 'GenAI', A: 105, fullMark: 150 },
-  { subject: 'Next.js', A: 120, fullMark: 150 },
-  { subject: 'Data Viz', A: 90, fullMark: 150 },
+  { subject: 'Net', A: 127.5, fullMark: 150 },
+  { subject: 'Dev', A: 100, fullMark: 150 },
+  { subject: 'GenAI', A: 112.5, fullMark: 150 },
+  { subject: 'Cloud', A: 90, fullMark: 150 },
+  { subject: 'Data Viz', A: 105, fullMark: 150 },
+  { subject: 'Core', A: 135, fullMark: 150 },
 ];
 
 const SkillChart = () => {
