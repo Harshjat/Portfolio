@@ -69,7 +69,8 @@ const ProjectCard = ({ project, angle, radius }: { project: Project; angle: numb
             style={{
                 width: 260,
                 height: 180,
-                transformStyle: 'preserve-3d'
+                transformStyle: 'preserve-3d',
+                zIndex: 0
             }}
             animate={{ x, y }}
             transition={{
@@ -77,26 +78,28 @@ const ProjectCard = ({ project, angle, radius }: { project: Project; angle: numb
                 damping: 15,
                 stiffness: 50,
             }}
+            whileHover={{ zIndex: 1 }}
         >
              <motion.div
                 className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between transition-all duration-300 group-hover:bg-card/80 group-hover:border-accent/50"
                 style={{
                     transformStyle: 'preserve-3d',
-                    rotate: `${angle * (180/Math.PI) + 90}deg`,
-                    transform: 'rotateX(-70deg) rotateY(0deg)',
                 }}
+                initial={{ transform: 'rotateX(-70deg) rotateY(0deg)' }}
                 whileHover={{
-                    scale: 1.05,
-                    y: -10,
-                    boxShadow: '0 0 30px hsl(var(--accent)/0.3)',
-                    transform: 'rotateX(-55deg) rotateY(0deg)',
+                    scale: 1.1,
+                    y: -20,
+                    boxShadow: '0 0 40px hsl(var(--accent)/0.4)',
+                    transform: 'rotateX(0deg) rotateY(0deg)',
                  }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
              >
                 <motion.div
-                    className="w-full h-full flex flex-col items-center text-center transition-all duration-300 group-hover:text-foreground/90"
-                    style={{
-                         rotate: `-${angle * (180/Math.PI) + 90}deg`
-                    }}
+                    className="w-full h-full flex flex-col items-center text-center transition-all duration-300 group-hover:text-foreground"
+                    initial={{ rotate: `-${angle * (180/Math.PI) + 90}deg`}}
+                    animate={{ rotate: `-${angle * (180/Math.PI) + 90}deg`}}
+                    whileHover={{ rotate: 0 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
                 >
                     <h3 className="text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors text-center">{project.title}</h3>
                     <p className="text-sm text-muted-foreground mt-2 mb-4 flex-grow group-hover:text-foreground/90 transition-colors text-center">{project.description}</p>
@@ -150,7 +153,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
           if (window.innerWidth < 768) {
               setRadius(window.innerWidth / 2 - 80);
           } else {
-              setRadius(Math.min(window.innerWidth / 3.5, 300));
+              setRadius(Math.min(window.innerWidth / 4, 250));
           }
       };
   
@@ -176,13 +179,13 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const numProjects = projects.length;
 
     return (
-        <div className="relative w-full h-[500px] flex flex-col items-center justify-center -mt-8">
+        <div className="relative w-full h-[500px] flex flex-col items-center justify-center -mt-16">
             <div className="relative w-full h-full" style={{ perspective: '1500px' }}>
                 {/* Central Core */}
                 <motion.div 
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/30"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary/30"
                     style={{
-                        boxShadow: '0 0 25px 6px hsl(var(--primary)), 0 0 50px 12px hsl(var(--primary)/0.5), inset 0 0 12px hsl(var(--primary))',
+                        boxShadow: '0 0 20px 4px hsl(var(--primary)), 0 0 40px 10px hsl(var(--primary)/0.5), inset 0 0 10px hsl(var(--primary))',
                         transformStyle: 'preserve-3d'
                     }}
                     animate={{
