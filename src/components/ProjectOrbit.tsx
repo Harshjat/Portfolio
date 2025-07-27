@@ -57,25 +57,25 @@ interface ProjectOrbitProps {
   projects: Project[];
 }
 
-const ProjectCard = ({ project, angle, radius, isHovered }: { project: Project; angle: number; radius: number; isHovered: boolean }) => {
-    const cardRef = useRef<HTMLDivElement>(null);
+const ProjectCard = ({ project, angle, radius, isHovered, rotation }: { project: Project; angle: number; radius: number; isHovered: boolean; rotation: number; }) => {
     const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius * 0.5;
-    const z = Math.sin(angle) * 10;
-
+    const y = Math.sin(angle) * radius * 0.5; // Elliptical orbit
+    const zIndex = isHovered ? 100 : Math.floor(Math.sin(angle + rotation) * 10);
+    
     return (
         <motion.div
-            ref={cardRef}
             className="absolute top-1/2 left-1/2 group"
             style={{
                 width: 260,
                 height: 180,
                 transformStyle: 'preserve-3d',
+                x: '-50%',
+                y: '-50%',
             }}
             animate={{ 
-                x, 
-                y, 
-                zIndex: isHovered ? 10 : Math.floor(z)
+                translateX: x,
+                translateY: y,
+                zIndex: zIndex
             }}
             transition={{
                 type: 'spring',
@@ -86,11 +86,11 @@ const ProjectCard = ({ project, angle, radius, isHovered }: { project: Project; 
              <motion.div
                 className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between"
                 style={{ transformStyle: 'preserve-3d' }}
-                initial={{ transform: 'rotateX(70deg) rotateZ(0deg)' }}
+                initial={{ transform: 'rotateX(70deg)' }}
                 animate={{
                     transform: isHovered 
-                        ? 'rotateX(0deg) rotateZ(0deg) translateY(-20px)' 
-                        : 'rotateX(70deg) rotateZ(0deg)',
+                        ? 'rotateX(0deg) translateY(-20px)' 
+                        : 'rotateX(70deg)',
                     scale: isHovered ? 1.1 : 1,
                     boxShadow: isHovered 
                         ? '0 0 40px hsl(var(--accent)/0.4)' 
@@ -100,8 +100,8 @@ const ProjectCard = ({ project, angle, radius, isHovered }: { project: Project; 
              >
                 <motion.div
                     className="w-full h-full flex flex-col items-center text-center text-foreground"
-                    style={{
-                         transform: 'rotateZ(0deg)' // Counter-rotation applied here
+                    animate={{
+                        transform: isHovered ? 'rotateZ(0deg)' : `rotateZ(${-(angle + rotation) * (180/Math.PI)}deg)`,
                     }}
                 >
                     <h3 className="text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors text-center">{project.title}</h3>
@@ -148,7 +148,7 @@ const IconLegend = () => (
 
 const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const [time, setTime] = useState(0);
-    const [radius, setRadius] = useState(300);
+    const [radius, setRadius] = useState(250);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
     useEffect(() => {
@@ -156,7 +156,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
           if (window.innerWidth < 768) {
               setRadius(window.innerWidth / 2 - 80);
           } else {
-              setRadius(Math.min(window.innerWidth / 4, 250));
+              setRadius(Math.min(window.innerWidth / 4.5, 250));
           }
       };
   
@@ -182,7 +182,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const numProjects = projects.length;
 
     return (
-        <div className="relative w-full h-[500px] flex flex-col items-center justify-center -mt-16">
+        <div className="relative w-full h-[450px] flex flex-col items-center justify-center -mt-24">
             <div className="relative w-full h-full" style={{ perspective: '1500px' }}>
                 {/* Central Core */}
                 <motion.div 
@@ -198,7 +198,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                 />
 
                 {/* Orbit Path */}
-                <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none">
+                <svg className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-20 pointer-events-none">
                     <ellipse 
                         cx="50%" 
                         cy="50%" 
@@ -215,6 +215,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                 <div 
                   className="absolute inset-0 w-full h-full" 
                   style={{ transformStyle: 'preserve-3d' }}
+                  onMouseLeave={() => setHoveredIndex(null)}
                 >
                     {projects.map((project, index) => {
                         const angle = (index / numProjects) * 2 * Math.PI + time;
@@ -222,7 +223,6 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                           <div
                             key={index}
                             onMouseEnter={() => setHoveredIndex(index)}
-                            onMouseLeave={() => setHoveredIndex(null)}
                             style={{
                                 position: 'absolute',
                                 top: '0',
@@ -237,6 +237,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                                 angle={angle}
                                 radius={radius}
                                 isHovered={hoveredIndex === index}
+                                rotation={time}
                             />
                           </div>
                         );
@@ -249,4 +250,3 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
 };
 
 export default ProjectOrbit;
-
