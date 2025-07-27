@@ -141,7 +141,7 @@ export default function Home() {
 
         <section id="projects" className="py-20 md:py-32 overflow-hidden">
             <div className="container mx-auto px-4">
-                <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-24">Projects</h2>
+                <h2 className="text-3xl md:text-4xl font-bold font-headline text-center mb-16">Projects</h2>
                 <ProjectOrbit projects={projects} />
             </div>
         </section>

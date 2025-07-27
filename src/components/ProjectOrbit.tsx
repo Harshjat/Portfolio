@@ -60,15 +60,15 @@ interface ProjectOrbitProps {
 const ProjectCard = ({ project, angle, radius }: { project: Project; angle: number; radius: number }) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius * 0.6; // Elliptical orbit
+    const y = Math.sin(angle) * radius * 0.5; // Elliptical orbit, less pronounced
 
     return (
         <motion.div
             ref={cardRef}
-            className="absolute top-1/2 left-1/2"
+            className="absolute top-1/2 left-1/2 group"
             style={{
-                width: 280,
-                height: 200,
+                width: 260,
+                height: 180,
             }}
             animate={{ x, y }}
             transition={{
@@ -78,32 +78,32 @@ const ProjectCard = ({ project, angle, radius }: { project: Project; angle: numb
             }}
         >
              <motion.div
-                className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between"
+                className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between transition-all duration-300 group-hover:bg-card/80 group-hover:border-accent/50"
                 whileHover={{ scale: 1.05, y: -10, boxShadow: '0 0 30px hsl(var(--accent)/0.3)' }}
                 style={{
-                    rotate: `${angle * (180/Math.PI) + 90}deg` // Initial rotation to face outwards
+                    rotate: `${angle * (180/Math.PI) + 90}deg`
                 }}
              >
                 <motion.div
-                    className="w-full h-full flex flex-col items-center text-center"
+                    className="w-full h-full flex flex-col items-center text-center transition-all duration-300"
                     style={{
-                         rotate: `-${angle * (180/Math.PI) + 90}deg` // Counter-rotate content to keep it upright
+                         rotate: `-${angle * (180/Math.PI) + 90}deg`
                     }}
                 >
-                    <h3 className="text-xl font-bold text-primary-foreground">{project.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-2 mb-4 flex-grow">{project.description}</p>
+                    <h3 className="text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors">{project.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-2 mb-4 flex-grow group-hover:text-foreground/90 transition-colors">{project.description}</p>
                     <div className="flex gap-4 mt-auto">
-                        <a href={project.links.linkedin} className="group" aria-label="LinkedIn Post">
+                        <a href={project.links.linkedin} className="group/icon" aria-label="LinkedIn Post">
                             <div className="p-2 rounded-full bg-background/50 backdrop-blur-sm text-accent transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-[0_0_15px_hsl(var(--accent))]">
                                 <RocketIcon />
                             </div>
                         </a>
-                        <a href={project.links.github} className="group" aria-label="GitHub Repository">
+                        <a href={project.links.github} className="group/icon" aria-label="GitHub Repository">
                             <div className="p-2 rounded-full bg-background/50 backdrop-blur-sm text-accent transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-[0_0_15px_hsl(var(--accent))]">
                                 <SpaceshipIcon />
                             </div>
                         </a>
-                        <a href={project.links.demo} className="group" aria-label="Live Demo">
+                        <a href={project.links.demo} className="group/icon" aria-label="Live Demo">
                             <div className="p-2 rounded-full bg-background/50 backdrop-blur-sm text-accent transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-[0_0_15px_hsl(var(--accent))]">
                                 <SatelliteIcon />
                             </div>
@@ -116,7 +116,7 @@ const ProjectCard = ({ project, angle, radius }: { project: Project; angle: numb
 };
 
 const IconLegend = () => (
-    <div className="flex justify-center items-center gap-8 mt-16 p-4 rounded-lg bg-background/30 backdrop-blur-sm">
+    <div className="flex justify-center items-center gap-8 mt-12 p-4 rounded-lg bg-background/30 backdrop-blur-sm">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <RocketIcon />
             <span>LinkedIn Post</span>
@@ -137,43 +137,44 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const [time, setTime] = useState(0);
     const [radius, setRadius] = useState(300);
 
-     useEffect(() => {
-        const calculateRadius = () => {
-            if (window.innerWidth < 768) {
-                setRadius(window.innerWidth / 2 + 50);
-            } else {
-                setRadius(Math.min(window.innerWidth / 2 - 200, 400));
-            }
-        };
-
-        calculateRadius();
-        window.addEventListener('resize', calculateRadius);
-
-        const animationFrameId = requestAnimationFrame(animateOrbit);
-
-        function animateOrbit() {
-            setTime(prevTime => prevTime + 0.001);
-            requestAnimationFrame(animateOrbit);
-        }
-
-        return () => {
-            if(animationFrameId) {
-                cancelAnimationFrame(animationFrameId);
-            }
-            window.removeEventListener('resize', calculateRadius);
-        };
+    useEffect(() => {
+      const calculateRadius = () => {
+          if (window.innerWidth < 768) {
+              setRadius(window.innerWidth / 2 - 80);
+          } else {
+              setRadius(Math.min(window.innerWidth / 3, 350));
+          }
+      };
+  
+      calculateRadius();
+      window.addEventListener('resize', calculateRadius);
+  
+      let animationFrameId: number;
+      function animateOrbit() {
+          setTime(prevTime => prevTime + 0.001);
+          animationFrameId = requestAnimationFrame(animateOrbit);
+      }
+  
+      animateOrbit();
+  
+      return () => {
+          if(animationFrameId) {
+              cancelAnimationFrame(animationFrameId);
+          }
+          window.removeEventListener('resize', calculateRadius);
+      };
     }, []);
 
     const numProjects = projects.length;
 
     return (
-        <div className="relative w-full h-[600px] flex flex-col items-center justify-center">
-            <div className="relative w-full h-[500px]" style={{ perspective: '1200px' }}>
+        <div className="relative w-full h-[550px] flex flex-col items-center justify-center">
+            <div className="relative w-full h-full" style={{ perspective: '1500px' }}>
                 {/* Central Core */}
                 <motion.div 
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 md:w-32 md:h-32 rounded-full bg-primary/30"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 rounded-full bg-primary/30"
                     style={{
-                        boxShadow: '0 0 40px 10px hsl(var(--primary)), 0 0 80px 20px hsl(var(--primary)/0.5), inset 0 0 20px hsl(var(--primary))',
+                        boxShadow: '0 0 30px 8px hsl(var(--primary)), 0 0 60px 15px hsl(var(--primary)/0.5), inset 0 0 15px hsl(var(--primary))',
                     }}
                     animate={{
                         scale: [1, 1.05, 1],
@@ -187,16 +188,16 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                         cx="50%" 
                         cy="50%" 
                         rx={radius}
-                        ry={radius * 0.6}
+                        ry={radius * 0.5}
                         fill="none" 
                         stroke="hsl(var(--accent))" 
                         strokeWidth="1"
                         strokeDasharray="4 8"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'center', transform: 'rotateX(60deg)'}}
+                        style={{ transformBox: 'fill-box', transformOrigin: 'center', transform: 'rotateX(70deg)'}}
                     />
                 </svg>
 
-                <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(60deg)' }}>
+                <div className="absolute inset-0 w-full h-full" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(70deg)' }}>
                     {projects.map((project, index) => {
                         const angle = (index / numProjects) * 2 * Math.PI + time;
                         return (
