@@ -60,7 +60,7 @@ interface ProjectOrbitProps {
 const ProjectCard = ({ project, angle, radius }: { project: Project; angle: number; radius: number }) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius * 0.5; // Elliptical orbit, less pronounced
+    const y = Math.sin(angle) * radius * 0.5;
 
     return (
         <motion.div
@@ -69,6 +69,7 @@ const ProjectCard = ({ project, angle, radius }: { project: Project; angle: numb
             style={{
                 width: 260,
                 height: 180,
+                transformStyle: 'preserve-3d'
             }}
             animate={{ x, y }}
             transition={{
@@ -79,19 +80,26 @@ const ProjectCard = ({ project, angle, radius }: { project: Project; angle: numb
         >
              <motion.div
                 className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between transition-all duration-300 group-hover:bg-card/80 group-hover:border-accent/50"
-                whileHover={{ scale: 1.05, y: -10, boxShadow: '0 0 30px hsl(var(--accent)/0.3)' }}
                 style={{
-                    rotate: `${angle * (180/Math.PI) + 90}deg`
+                    transformStyle: 'preserve-3d',
+                    rotate: `${angle * (180/Math.PI) + 90}deg`,
+                    transform: 'rotateX(-70deg) rotateY(0deg)',
                 }}
+                whileHover={{
+                    scale: 1.05,
+                    y: -10,
+                    boxShadow: '0 0 30px hsl(var(--accent)/0.3)',
+                    transform: 'rotateX(-55deg) rotateY(0deg)',
+                 }}
              >
                 <motion.div
-                    className="w-full h-full flex flex-col items-center text-center transition-all duration-300"
+                    className="w-full h-full flex flex-col items-center text-center transition-all duration-300 group-hover:text-foreground/90"
                     style={{
                          rotate: `-${angle * (180/Math.PI) + 90}deg`
                     }}
                 >
-                    <h3 className="text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors">{project.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-2 mb-4 flex-grow group-hover:text-foreground/90 transition-colors">{project.description}</p>
+                    <h3 className="text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors text-center">{project.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-2 mb-4 flex-grow group-hover:text-foreground/90 transition-colors text-center">{project.description}</p>
                     <div className="flex gap-4 mt-auto">
                         <a href={project.links.linkedin} className="group/icon" aria-label="LinkedIn Post">
                             <div className="p-2 rounded-full bg-background/50 backdrop-blur-sm text-accent transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-[0_0_15px_hsl(var(--accent))]">
@@ -142,7 +150,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
           if (window.innerWidth < 768) {
               setRadius(window.innerWidth / 2 - 80);
           } else {
-              setRadius(Math.min(window.innerWidth / 3, 350));
+              setRadius(Math.min(window.innerWidth / 3.5, 300));
           }
       };
   
@@ -168,13 +176,14 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const numProjects = projects.length;
 
     return (
-        <div className="relative w-full h-[550px] flex flex-col items-center justify-center">
+        <div className="relative w-full h-[500px] flex flex-col items-center justify-center -mt-8">
             <div className="relative w-full h-full" style={{ perspective: '1500px' }}>
                 {/* Central Core */}
                 <motion.div 
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 rounded-full bg-primary/30"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/30"
                     style={{
-                        boxShadow: '0 0 30px 8px hsl(var(--primary)), 0 0 60px 15px hsl(var(--primary)/0.5), inset 0 0 15px hsl(var(--primary))',
+                        boxShadow: '0 0 25px 6px hsl(var(--primary)), 0 0 50px 12px hsl(var(--primary)/0.5), inset 0 0 12px hsl(var(--primary))',
+                        transformStyle: 'preserve-3d'
                     }}
                     animate={{
                         scale: [1, 1.05, 1],
