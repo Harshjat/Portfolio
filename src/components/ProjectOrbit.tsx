@@ -56,7 +56,7 @@ interface ProjectOrbitProps {
   projects: Project[];
 }
 
-const ProjectCard = ({ project, angle, radius, isHovered }: { project: Project; angle: number; radius: number; isHovered: boolean; }) => {
+const ProjectCard = ({ project, angle, radius, isHovered, onMouseEnter, onMouseLeave }: { project: Project; angle: number; radius: number; isHovered: boolean; onMouseEnter: () => void; onMouseLeave: () => void; }) => {
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius * 0.6; 
     const scale = 0.8 + Math.sin(angle) * 0.2; 
@@ -83,6 +83,8 @@ const ProjectCard = ({ project, angle, radius, isHovered }: { project: Project; 
                 duration: 0.8,
                 ease: "easeInOut"
             }}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
         >
              <motion.div
                 className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between"
@@ -222,25 +224,15 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                     {projects.map((project, index) => {
                         const angle = (index / numProjects) * 2 * Math.PI + time;
                         return (
-                          <div
-                            key={index}
-                            onMouseEnter={() => setHoveredIndex(index)}
-                            style={{
-                                position: 'absolute',
-                                top: '0',
-                                left: '0',
-                                width: '100%',
-                                height: '100%',
-                                transformStyle: 'preserve-3d',
-                            }}
-                          >
-                            <ProjectCard
-                                project={project}
-                                angle={angle}
-                                radius={radius}
-                                isHovered={hoveredIndex === index}
-                            />
-                          </div>
+                          <ProjectCard
+                              key={index}
+                              project={project}
+                              angle={angle}
+                              radius={radius}
+                              isHovered={hoveredIndex === index}
+                              onMouseEnter={() => setHoveredIndex(index)}
+                              onMouseLeave={() => setHoveredIndex(null)}
+                          />
                         );
                     })}
                 </div>
