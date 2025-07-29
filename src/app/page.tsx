@@ -46,15 +46,6 @@ const projects = [
       demo: '#',
     },
   },
-  {
-    title: 'Exo-Planet Discovery Portal',
-    description: 'A data-driven platform for browsing and visualizing newly discovered exoplanets.',
-    links: {
-      linkedin: '#',
-      github: '#',
-      demo: '#',
-    },
-  },
 ];
 
 const socialLinks = [
