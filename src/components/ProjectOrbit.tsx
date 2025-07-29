@@ -57,10 +57,10 @@ interface ProjectOrbitProps {
   projects: Project[];
 }
 
-const ProjectCard = ({ project, angle, radius, isHovered, rotation }: { project: Project; angle: number; radius: number; isHovered: boolean; rotation: number; }) => {
+const ProjectCard = ({ project, angle, radius, isHovered }: { project: Project; angle: number; radius: number; isHovered: boolean; }) => {
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius * 0.5; // Elliptical orbit
-    const zIndex = isHovered ? 100 : Math.floor(Math.sin(angle + rotation) * 10);
+    const zIndex = isHovered ? 100 : Math.floor(Math.sin(angle) * 10) + 10;
     
     return (
         <motion.div
@@ -78,34 +78,30 @@ const ProjectCard = ({ project, angle, radius, isHovered, rotation }: { project:
                 zIndex: zIndex
             }}
             transition={{
-                type: 'spring',
-                damping: 20,
-                stiffness: 80,
+                duration: 0.5,
+                ease: "easeInOut"
             }}
         >
              <motion.div
                 className="w-full h-full p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-accent/20 shadow-lg flex flex-col justify-between"
                 style={{ transformStyle: 'preserve-3d' }}
-                initial={{ transform: 'rotateX(70deg)' }}
+                initial={{ transform: 'rotateX(60deg) rotateZ(0deg)' }}
                 animate={{
                     transform: isHovered 
-                        ? 'rotateX(0deg) translateY(-20px)' 
-                        : 'rotateX(70deg)',
+                        ? 'rotateX(0deg) rotateZ(0deg) translateY(0px)'
+                        : 'rotateX(60deg) rotateZ(0deg)',
                     scale: isHovered ? 1.1 : 1,
                     boxShadow: isHovered 
-                        ? '0 0 40px hsl(var(--accent)/0.4)' 
+                        ? '0 0 40px hsl(var(--accent)/0.5)'
                         : '0 0 15px hsl(var(--accent)/0.1)',
                 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
              >
-                <motion.div
-                    className="w-full h-full flex flex-col items-center text-center text-foreground"
-                    animate={{
-                        transform: isHovered ? 'rotateZ(0deg)' : `rotateZ(${-(angle + rotation) * (180/Math.PI)}deg)`,
-                    }}
+                <div
+                    className="w-full h-full flex flex-col items-center text-center text-foreground transition-colors duration-500"
                 >
-                    <h3 className="text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors text-center">{project.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-2 mb-4 flex-grow group-hover:text-foreground/90 transition-colors text-center">{project.description}</p>
+                    <h3 className={`text-lg font-bold text-primary-foreground group-hover:text-accent transition-colors text-center ${isHovered ? 'text-white' : ''}`}>{project.title}</h3>
+                    <p className={`text-sm text-muted-foreground mt-2 mb-4 flex-grow group-hover:text-foreground/90 transition-colors text-center ${isHovered ? 'text-white/90' : ''}`}>{project.description}</p>
                     <div className="flex gap-4 mt-auto">
                         <a href={project.links.linkedin} className="group/icon" aria-label="LinkedIn Post">
                             <div className="p-2 rounded-full bg-background/50 backdrop-blur-sm text-accent transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-[0_0_15px_hsl(var(--accent))]">
@@ -123,7 +119,7 @@ const ProjectCard = ({ project, angle, radius, isHovered, rotation }: { project:
                             </div>
                         </a>
                     </div>
-                </motion.div>
+                </div>
             </motion.div>
         </motion.div>
     );
@@ -150,13 +146,14 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const [time, setTime] = useState(0);
     const [radius, setRadius] = useState(250);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+    const orbitContainerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
       const calculateRadius = () => {
           if (window.innerWidth < 768) {
               setRadius(window.innerWidth / 2 - 80);
           } else {
-              setRadius(Math.min(window.innerWidth / 4.5, 250));
+              setRadius(Math.min(window.innerWidth / 4.5, 300));
           }
       };
   
@@ -164,8 +161,8 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
       window.addEventListener('resize', calculateRadius);
   
       let animationFrameId: number;
-      function animateOrbit() {
-          setTime(prevTime => prevTime + 0.001);
+      const animateOrbit = () => {
+          setTime(prevTime => prevTime + 0.0005);
           animationFrameId = requestAnimationFrame(animateOrbit);
       }
   
@@ -182,8 +179,8 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const numProjects = projects.length;
 
     return (
-        <div className="relative w-full h-[450px] flex flex-col items-center justify-center -mt-24">
-            <div className="relative w-full h-full" style={{ perspective: '1500px' }}>
+        <div className="relative w-full h-[500px] flex flex-col items-center justify-center -mt-16">
+            <div ref={orbitContainerRef} className="relative w-full h-full" style={{ perspective: '1500px' }}>
                 {/* Central Core */}
                 <motion.div 
                     className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary/30"
@@ -208,7 +205,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                         stroke="hsl(var(--accent))" 
                         strokeWidth="1"
                         strokeDasharray="4 8"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'center', transform: 'rotateX(70deg)'}}
+                        style={{ transformBox: 'fill-box', transformOrigin: 'center', transform: 'rotateX(60deg)'}}
                     />
                 </svg>
 
@@ -237,7 +234,6 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                                 angle={angle}
                                 radius={radius}
                                 isHovered={hoveredIndex === index}
-                                rotation={time}
                             />
                           </div>
                         );
