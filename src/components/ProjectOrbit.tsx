@@ -171,9 +171,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         window.addEventListener('resize', calculateRadius);
   
         const animateOrbit = () => {
-            if (hoveredIndex === null) {
-                setTime(prevTime => prevTime + 0.0008);
-            }
+            setTime(prevTime => prevTime + 0.001);
             animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
@@ -185,7 +183,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
             }
             window.removeEventListener('resize', calculateRadius);
         };
-    }, [hoveredIndex]);
+    }, []);
 
     const numProjects = projects.length;
 
