@@ -60,7 +60,7 @@ const CARD_WIDTH = 280;
 
 const ProjectCard = ({ project, angle, radius, isHovered, onMouseEnter, onMouseLeave }: { project: Project; angle: number; radius: number; isHovered: boolean; onMouseEnter: () => void; onMouseLeave: () => void; }) => {
     const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius * 0.8; 
+    const y = Math.sin(angle) * radius; 
     const scale = 0.8 + Math.sin(angle) * 0.2; 
     const zIndex = isHovered ? 100 : Math.floor(y + radius * 0.6);
     
@@ -175,7 +175,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         window.addEventListener('resize', calculateRadius);
   
         const animateOrbit = () => {
-            setTime(prevTime => prevTime + 0.0036);
+            setTime(prevTime => prevTime + 0.036);
             animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
