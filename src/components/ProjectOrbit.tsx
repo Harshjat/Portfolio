@@ -154,36 +154,38 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const [radius, setRadius] = useState(300);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     const orbitContainerRef = useRef<HTMLDivElement>(null);
+    const animationFrameIdRef = useRef<number>();
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
 
         const calculateRadius = () => {
             if (window.innerWidth < 768) {
-                setRadius(window.innerWidth / 2 - 80);
+                setRadius(window.innerWidth / 2 - 40);
             } else {
-                setRadius(Math.min(window.innerWidth / 3.5, 400));
+                setRadius(Math.min(window.innerWidth / 3, 450));
             }
         };
   
         calculateRadius();
         window.addEventListener('resize', calculateRadius);
   
-        let animationFrameId: number;
         const animateOrbit = () => {
-            setTime(prevTime => prevTime + 0.0003);
-            animationFrameId = requestAnimationFrame(animateOrbit);
+            if (hoveredIndex === null) {
+                setTime(prevTime => prevTime + 0.0008);
+            }
+            animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
         animateOrbit();
   
         return () => {
-            if(animationFrameId) {
-                cancelAnimationFrame(animationFrameId);
+            if(animationFrameIdRef.current) {
+                cancelAnimationFrame(animationFrameIdRef.current);
             }
             window.removeEventListener('resize', calculateRadius);
         };
-    }, []);
+    }, [hoveredIndex]);
 
     const numProjects = projects.length;
 
@@ -219,7 +221,6 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                 <div 
                   className="absolute inset-0 w-full h-full" 
                   style={{ transformStyle: 'preserve-3d', transform: 'translateY(-50px)' }}
-                  onMouseLeave={() => setHoveredIndex(null)}
                 >
                     {projects.map((project, index) => {
                         const angle = (index / numProjects) * 2 * Math.PI + time;
