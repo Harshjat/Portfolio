@@ -56,6 +56,8 @@ interface ProjectOrbitProps {
   projects: Project[];
 }
 
+const CARD_WIDTH = 280;
+
 const ProjectCard = ({ project, angle, radius, isHovered, onMouseEnter, onMouseLeave }: { project: Project; angle: number; radius: number; isHovered: boolean; onMouseEnter: () => void; onMouseLeave: () => void; }) => {
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius * 0.6; 
@@ -68,7 +70,7 @@ const ProjectCard = ({ project, angle, radius, isHovered, onMouseEnter, onMouseL
         <motion.div
             className="absolute top-1/2 left-1/2"
             style={{
-                width: 280, 
+                width: CARD_WIDTH, 
                 height: 200,
                 transformStyle: 'preserve-3d',
                 x: '-50%',
@@ -160,18 +162,19 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         if (typeof window === 'undefined') return;
 
         const calculateRadius = () => {
-            if (window.innerWidth < 768) {
-                setRadius(window.innerWidth / 2 - 40);
-            } else {
-                setRadius(Math.min(window.innerWidth / 3, 450));
-            }
+            const numProjects = projects.length;
+            const requiredCircumference = numProjects * (CARD_WIDTH + 40); // Card width + spacing
+            const calculatedRadius = requiredCircumference / (2 * Math.PI);
+
+            const minRadius = window.innerWidth < 768 ? window.innerWidth / 2 - 40 : 250;
+            setRadius(Math.max(minRadius, calculatedRadius));
         };
   
         calculateRadius();
         window.addEventListener('resize', calculateRadius);
   
         const animateOrbit = () => {
-            setTime(prevTime => prevTime + 0.012);
+            setTime(prevTime => prevTime + 0.036);
             animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
@@ -183,7 +186,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
             }
             window.removeEventListener('resize', calculateRadius);
         };
-    }, []);
+    }, [projects.length]);
 
     const numProjects = projects.length;
 
