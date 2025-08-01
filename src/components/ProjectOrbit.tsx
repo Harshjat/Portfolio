@@ -171,7 +171,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         window.addEventListener('resize', calculateRadius);
   
         const animateOrbit = () => {
-            setTime(prevTime => prevTime + 0.002);
+            setTime(prevTime => prevTime + 0.012);
             animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
