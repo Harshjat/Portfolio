@@ -163,7 +163,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
 
         const calculateRadius = () => {
             const numProjects = projects.length;
-            const cardSpacing = 1.6; // Increased from 1.2 to create more space
+            const cardSpacing = 1.8; // Increased from 1.6 to create more space
             const requiredCircumference = numProjects * CARD_WIDTH * cardSpacing;
             const calculatedRadius = requiredCircumference / (2 * Math.PI);
 
