@@ -61,8 +61,8 @@ const CARD_WIDTH = 280;
 const ProjectCard = ({ project, angle, radius, isHovered, onMouseEnter, onMouseLeave }: { project: Project; angle: number; radius: number; isHovered: boolean; onMouseEnter: () => void; onMouseLeave: () => void; }) => {
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius; 
-    const scale = 0.8 + Math.sin(angle) * 0.2; 
-    const zIndex = isHovered ? 100 : Math.floor(y + radius * 0.6);
+    const scale = 1;
+    const zIndex = isHovered ? 100 : Math.floor(y + radius);
     
     const contentRotation = isHovered ? 'rotateX(0deg) rotateY(0deg)' : 'rotateX(-60deg)';
 
@@ -163,11 +163,11 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
 
         const calculateRadius = () => {
             const numProjects = projects.length;
-            const cardSpacing = 1.8; // Increased from 1.6 to create more space
+            const cardSpacing = 2.0; 
             const requiredCircumference = numProjects * CARD_WIDTH * cardSpacing;
             const calculatedRadius = requiredCircumference / (2 * Math.PI);
 
-            const minRadius = window.innerWidth < 768 ? window.innerWidth / 2 - 40 : 300;
+            const minRadius = window.innerWidth < 768 ? window.innerWidth / 2 - 40 : 350;
             setRadius(Math.max(minRadius, calculatedRadius));
         };
   
@@ -175,7 +175,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         window.addEventListener('resize', calculateRadius);
   
         const animateOrbit = () => {
-            setTime(prevTime => prevTime + 0.036);
+            setTime(prevTime => prevTime + 0.0036);
             animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
@@ -192,7 +192,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
     const numProjects = projects.length;
 
     return (
-        <div className="relative w-full h-[500px] flex flex-col items-center justify-center">
+        <div className="relative w-full h-[700px] flex flex-col items-center justify-center">
             <div ref={orbitContainerRef} className="absolute w-full h-full" style={{ perspective: '1500px' }}>
                 <motion.div 
                     className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary/30"
@@ -206,12 +206,12 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
                     }}
                 />
 
-                <svg className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-20 pointer-events-none" style={{transform: 'translateY(-50px)'}}>
+                <svg className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-20 pointer-events-none" style={{transform: 'translateY(0)'}}>
                     <ellipse 
                         cx="50%" 
                         cy="50%" 
                         rx={radius}
-                        ry={radius * 0.8}
+                        ry={radius}
                         fill="none" 
                         stroke="hsl(var(--accent))" 
                         strokeWidth="1"
@@ -222,7 +222,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
 
                 <div 
                   className="absolute inset-0 w-full h-full" 
-                  style={{ transformStyle: 'preserve-3d', transform: 'translateY(-50px)' }}
+                  style={{ transformStyle: 'preserve-3d', transform: 'translateY(0)' }}
                 >
                     {projects.map((project, index) => {
                         const angle = (index / numProjects) * 2 * Math.PI + time;
