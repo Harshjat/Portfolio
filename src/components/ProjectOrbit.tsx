@@ -163,10 +163,11 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
 
         const calculateRadius = () => {
             const numProjects = projects.length;
-            const requiredCircumference = numProjects * (CARD_WIDTH + 40); // Card width + spacing
+            const cardSpacing = 1.6; // Increased from 1.2 to create more space
+            const requiredCircumference = numProjects * CARD_WIDTH * cardSpacing;
             const calculatedRadius = requiredCircumference / (2 * Math.PI);
 
-            const minRadius = window.innerWidth < 768 ? window.innerWidth / 2 - 40 : 250;
+            const minRadius = window.innerWidth < 768 ? window.innerWidth / 2 - 40 : 300;
             setRadius(Math.max(minRadius, calculatedRadius));
         };
   
@@ -174,7 +175,7 @@ const ProjectOrbit: React.FC<ProjectOrbitProps> = ({ projects }) => {
         window.addEventListener('resize', calculateRadius);
   
         const animateOrbit = () => {
-            setTime(prevTime => prevTime + 0.036);
+            setTime(prevTime => prevTime + 0.0036);
             animationFrameIdRef.current = requestAnimationFrame(animateOrbit);
         }
   
