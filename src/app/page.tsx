@@ -67,6 +67,7 @@ export default function Home() {
     meteorFrequency: 0.2,
     cosmicParticleIntensity: 0.3,
   });
+  const [isContactHovered, setIsContactHovered] = useState(false);
 
   const handlePersonalize = (newValues: BackgroundState) => {
     setBackgroundState(newValues);
@@ -139,7 +140,11 @@ export default function Home() {
 
         <section id="contact" className="py-20 md:py-40">
             <div className="container mx-auto px-4">
-                <div className="relative max-w-3xl mx-auto rounded-full border-2 border-accent/20 p-8 shadow-[0_0_80px_hsl(var(--accent)/0.2)]">
+                <div 
+                    className="relative max-w-3xl mx-auto rounded-full border-2 border-accent/20 p-8 shadow-[0_0_80px_hsl(var(--accent)/0.2)]"
+                    onMouseEnter={() => setIsContactHovered(true)}
+                    onMouseLeave={() => setIsContactHovered(false)}
+                >
                     <div className="absolute inset-0 rounded-full overflow-hidden">
                         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0 opacity-10">
                             <defs>
@@ -160,18 +165,31 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: '800px' }}>
-                        <div className="relative w-56 h-56 md:w-80 md:h-80" style={{ transformStyle: 'preserve-3d', animation: 'orbit-container-rotate 40s linear infinite' }}>
+                    <div className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-in-out ${isContactHovered ? 'mt-24' : ''}`} style={{ perspective: '800px' }}>
+                        <div 
+                            className="relative w-56 h-56 md:w-80 md:h-80 transition-all duration-700 ease-in-out" 
+                            style={{ 
+                                transformStyle: 'preserve-3d', 
+                                animation: isContactHovered ? 'none' : 'orbit-container-rotate 40s linear infinite',
+                                ...(isContactHovered && { transform: 'rotateX(0deg) rotateY(0deg)' })
+                            }}
+                        >
                             {socialLinks.map((social, index) => {
                                 const angle = (index / socialLinks.length) * 360;
+                                const numIcons = socialLinks.length;
+                                const spacing = 80;
+                                const xPos = (index - (numIcons - 1) / 2) * spacing;
+
                                 return (
                                     <div
                                         key={social.label}
-                                        className="absolute top-1/2 left-1/2 -mt-6 -ml-6"
+                                        className="absolute top-1/2 left-1/2 -mt-6 -ml-6 transition-all duration-700 ease-in-out"
                                         style={{
-                                            animation: `orbit-icon ${10 + index * 2}s linear infinite`,
+                                            animation: isContactHovered ? 'none' : `orbit-icon ${10 + index * 2}s linear infinite`,
                                             transformOrigin: 'center',
-                                            transform: `rotateY(${angle}deg) translateZ(10rem) md:translateZ(14rem)`,
+                                            transform: isContactHovered 
+                                                ? `translateX(${xPos}px) translateY(0px) translateZ(0px) rotateY(0deg)`
+                                                : `rotateY(${angle}deg) translateZ(10rem) md:translateZ(14rem)`,
                                         }}
                                     >
                                         <Button asChild variant="ghost" size="icon" className="h-12 w-12 rounded-full bg-background/50 backdrop-blur-sm hover:bg-accent/20">
